@@ -23,15 +23,19 @@ jobs:
           repository: gosuhiman/blockwars
           ref: main
           path: .games/blockwars
-          token: ${{ secrets.GAMES_READ_TOKEN || github.token }}
           persist-credentials: false
       - uses: actions/checkout@v6
         with:
           repository: gosuhiman/ballroller
           ref: main
           path: .games/ballroller
-          token: ${{ secrets.GAMES_READ_TOKEN || github.token }}
           persist-credentials: false
+      - name: Wersje gier
+        run: |
+          for game in blockwars ballroller; do
+            revision=$(git -C ".games/$game" rev-parse HEAD)
+            echo "- [$game @ ${revision:0:12}](https://github.com/gosuhiman/$game/commit/$revision)" >> "$GITHUB_STEP_SUMMARY"
+          done
       - uses: actions/setup-node@v6
         with:
           node-version: 24
