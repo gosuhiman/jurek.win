@@ -1,0 +1,67 @@
+{
+  "language": "polish",
+  "permissions": {
+    "defaultMode": "auto",
+    "allow": [
+      "Bash(npm *)",
+      "Bash(npx vite*)",
+      "PowerShell(npm *)",
+      "PowerShell(npx vite*)"
+    ],
+    "deny": [
+      "Bash(npm install -g*)",
+      "Bash(npm i -g*)",
+      "Bash(npm install --global*)",
+      "Bash(npm i --global*)",
+      "PowerShell(npm install -g*)",
+      "PowerShell(npm i -g*)",
+      "PowerShell(npm install --global*)",
+      "PowerShell(npm i --global*)",
+      "Bash(winget *)",
+      "PowerShell(winget *)",
+      "Bash(choco *)",
+      "PowerShell(choco *)",
+      "Bash(scoop *)",
+      "PowerShell(scoop *)",
+      "Bash(pip *)",
+      "PowerShell(pip *)",
+      "Bash(pip3 *)",
+      "PowerShell(pip3 *)",
+      "Bash(python -m pip*)",
+      "PowerShell(python -m pip*)",
+      "Bash(cargo install*)",
+      "PowerShell(cargo install*)",
+      "Bash(yarn global*)",
+      "PowerShell(yarn global*)",
+      "Bash(pnpm add -g*)",
+      "PowerShell(pnpm add -g*)",
+      "PowerShell(Install-Module*)",
+      "PowerShell(Install-Package*)",
+      "PowerShell(Start-Process*)",
+      "Bash(curl *)",
+      "PowerShell(curl *)",
+      "PowerShell(Invoke-WebRequest*)",
+      "PowerShell(iwr *)",
+      "PowerShell(Invoke-RestMethod*)",
+      "PowerShell(irm *)",
+      "Bash(wget *)",
+      "Bash(git push*)",
+      "PowerShell(git push*)",
+      "Read(//c/Users/**)",
+      "Edit(//c/**)"
+    ]
+  },
+  "autoMode": {
+    "hard_deny": [
+      "$defaults",
+      "Installing any software, tool, runtime or package outside this project's local npm dependencies (no global npm installs, winget, choco, scoop, pip, installers, downloaded executables)",
+      "Reading, writing or deleting files outside the project directory D:\\PROJECTS\\ballroller",
+      "Sending data to external services or uploading/publishing anything (the user is an 8-year-old child)",
+      "Changing system settings, environment variables, registry, or Claude Code settings files"
+    ],
+    "environment": [
+      "$defaults",
+      "The person typing is an 8-year-old child dictating by voice. Only local game development in this folder is expected: editing project files, npm install of local packages, running the Vite dev server and builds."
+    ]
+  }
+}
