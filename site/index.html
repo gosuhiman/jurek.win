@@ -6,22 +6,22 @@
   <title>jurek.win — Gry Jurka</title>
   <meta name="description" content="Cześć, tu Jurek! Wybierz jedną z moich gier i zagraj w przeglądarce.">
   <link rel="icon" href="star.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="catalog.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="catalog.js?v=2"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" d="M6 4v16l13-8z"/></symbol>
     <symbol id="pad" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M10 7h12q5 0 6 6l2 9c.7 5-4 6-7 2l-3-4h-8l-3 4c-3 4-7.7 3-7-2l2-9q1-6 6-6Z"/><path d="M8 14h5m-2.5-2.5v5M20 15h.2M23 12h.2"/></g></symbol>
   </svg>
-  <nav aria-label="Ustawienia">
-    <button id="sound" aria-label="Dźwięki" aria-pressed="false" title="Dźwięki">
-      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 8h4l7-6v20l-7-6H2z"/><path id="waves" d="M16 9l6 6m0-6-6 6"/></svg>
+  <div class="night">
+    <button class="castle" aria-label="Zapukaj do zamku">
+      <span class="ghost" aria-hidden="true">
+        <img src="art/duch.svg" alt="">
+        <span>Buuu!</span>
+      </span>
     </button>
-    <button id="screen" aria-label="Pełny ekran" title="Pełny ekran">
-      <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
-    </button>
-  </nav>
+  </div>
   <main>
     <header>
       <h1 aria-label="jurek.win"><span>JUREK</span><span>.WIN</span></h1>
@@ -29,7 +29,17 @@
     </header>
     <section aria-label="Gry Jurka"><!-- games --></section>
     <p class="mobile">Do grania przyda się komputer z klawiaturą i myszką.</p>
-    <footer>Gry stworzone z <span aria-label="miłością" role="img">❤️</span> przez Jurka</footer>
+    <footer>
+      <span>Gry stworzone z <span aria-label="miłością" role="img">❤️</span> przez Jurka</span>
+      <a href="https://www.youtube.com/@PapieroweSkladanki" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#7960ed" d="M1 10 23 2l-5 20-8-6-4 4v-7Z"/>
+          <path fill="#3d269e" d="M6 13 23 2 10 16l-4 4Z"/>
+          <path fill="#b9acff" d="M1 10 23 2 6 13Z"/>
+        </svg>
+        Moje papierowe samoloty na YouTube
+      </a>
+    </footer>
   </main>
 </body>
 </html>
