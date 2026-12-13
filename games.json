@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "blockwars",
+    "name": "Blockwars",
+    "description": "Odkrywaj krainy i pokonaj potwory!",
+    "controls": [
+      ["WASD lub strzałki", "Biegaj"],
+      ["Spacja", "Skacz"],
+      ["T", "Wejdź do domku"],
+      ["Prawy przycisk myszy", "Zadaj cios"],
+      ["Lewy przycisk myszy", "Otwórz skrzynię"]
+    ],
+    "files": ["index.html", "src", "vendor"]
+  },
+  {
+    "slug": "ballroller",
+    "name": "Ballroller",
+    "description": "Przeskakuj nad lawą i łap duszki!",
+    "controls": [
+      ["WASD lub strzałki", "Tocz kulkę"],
+      ["Spacja", "Skacz"],
+      ["Skok na duszka", "Złap duszka i odbij się"],
+      ["Żółta klapka", "Wjedź na nią, żeby wyłączyć wysokie lasery"]
+    ],
+    "vite": true
+  }
+]
