@@ -30,8 +30,12 @@ jobs:
           ref: main
           path: .games/ballroller
           persist-credentials: false
-      - name: Pobierz Jumping Johny (SHA-256)
-        run: git clone --depth 1 --branch main https://github.com/gosuhiman/jumping-johny.git .games/jumping-johny
+      - uses: actions/checkout@v6
+        with:
+          repository: gosuhiman/jumping-johny
+          ref: main
+          path: .games/jumping-johny
+          persist-credentials: false
       - name: Wersje gier
         run: |
           for game in blockwars ballroller jumping-johny; do
