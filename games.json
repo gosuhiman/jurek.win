@@ -23,5 +23,19 @@
       ["Żółta klapka", "Wjedź na nią, żeby wyłączyć wysokie lasery"]
     ],
     "vite": true
+  },
+  {
+    "slug": "jumping-johny",
+    "name": "Jumping Johny",
+    "description": "Skacz po chmurkach i szukaj skarbów!",
+    "controls": [
+      ["T lub J", "Wybierz postać"],
+      ["WASD lub strzałki", "Poruszaj się"],
+      ["Spacja", "Skacz i odbijaj się od duszków"],
+      ["Prawy przycisk myszy", "Przytrzymaj i ruszaj myszką, żeby się rozejrzeć"],
+      ["I", "Wymień 5 punktów skarbu na 10 serc"],
+      ["B", "Zacznij nową grę"]
+    ],
+    "vite": true
   }
 ]

@@ -30,9 +30,11 @@ jobs:
           ref: main
           path: .games/ballroller
           persist-credentials: false
+      - name: Pobierz Jumping Johny (SHA-256)
+        run: git clone --depth 1 --branch main https://github.com/gosuhiman/jumping-johny.git .games/jumping-johny
       - name: Wersje gier
         run: |
-          for game in blockwars ballroller; do
+          for game in blockwars ballroller jumping-johny; do
             revision=$(git -C ".games/$game" rev-parse HEAD)
             echo "- [$game @ ${revision:0:12}](https://github.com/gosuhiman/$game/commit/$revision)" >> "$GITHUB_STEP_SUMMARY"
           done
@@ -42,6 +44,8 @@ jobs:
       - run: node .games/blockwars/tests/smoke.mjs
       - run: npm ci
         working-directory: .games/ballroller
+      - run: npm ci
+        working-directory: .games/jumping-johny
       - run: node build.mjs .games
       - uses: actions/upload-pages-artifact@v4
         with:

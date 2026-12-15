@@ -1,15 +1,16 @@
 # jurek.win
 
-Katalog gier Jurka. Jedna witryna GitHub Pages, trzy niezależne repozytoria.
-Gry trafiają do /blockwars/ i /ballroller/. Nie trzeba zmieniać strony gosuhiman.github.io.
+Katalog gier Jurka. Jedna witryna GitHub Pages, cztery niezależne repozytoria.
+Gry trafiają do /blockwars/, /ballroller/ i /jumping-johny/. Nie trzeba zmieniać strony gosuhiman.github.io.
 
 ## Podgląd na komputerze
 
-Użyj Node.js 24. Foldery jurek.win, blockwars i ballroller powinny leżeć obok siebie.
+Użyj Node.js 24. Foldery jurek.win, blockwars, ballroller i jumping-johny powinny leżeć obok siebie.
 W folderze jurek.win wykonaj:
 
 ```sh
 npm ci --prefix ../ballroller
+npm ci --prefix ../jumping-johny
 node build.mjs
 node preview.mjs
 ```
@@ -22,7 +23,7 @@ Do publikacji trafiają tylko jego pliki. Gry źródłowe pozostają bez zmian.
 
 Stronę https://jurek.win/ publikuje wyłącznie [Publikacja gier](https://github.com/gosuhiman/jurek.win/actions/workflows/pages.yml). GitHub Pages w repozytorium katalogu korzysta z GitHub Actions i wymusza HTTPS. W repozytoriach gier Pages pozostaje wyłączone.
 
-Każda publikacja pobiera aktualne gałęzie main obu gier. Podsumowanie zadania build zawiera odnośniki do konkretnych wersji. Jeśli testy Blockwars lub kompilacja Ballroller zakończą się błędem, poprzednia wersja strony pozostanie dostępna.
+Każda publikacja pobiera aktualne gałęzie main wszystkich gier. Podsumowanie zadania build zawiera odnośniki do konkretnych wersji. Jeśli testy Blockwars lub kompilacja Ballroller lub Jumping Johny zakończą się błędem, poprzednia wersja strony pozostanie dostępna.
 
 Aby opublikować ponownie najnowsze wersje, wybierz Actions → Publikacja gier → Run workflow w katalogu albo uruchom:
 
