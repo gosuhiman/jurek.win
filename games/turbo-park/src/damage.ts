@@ -7,6 +7,7 @@ const original = car.children.map(
 function dent(amount: number) {
   scratches.forEach((m, i) => (m.visible = amount > i / 15))
   for (const [m, p, r, s] of original) {
+    if (m.type === 'Group') continue
     if (jets.some((jet) => jet === m)) continue
     m.position.copy(p)
     m.rotation.copy(r)

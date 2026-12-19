@@ -1,3 +1,4 @@
+import { infield } from './infield.ts'
 import { sparks } from '../../../graphics/particles.ts'
 import { createSurface } from './surface.ts'
 import { buildWalls } from './walls.ts'
@@ -25,6 +26,10 @@ function buildLevel(map: string[]) {
   scene.add(group)
 
   const { ROWS, COLS, tileX, tileZ, isRoad, inHole, surfaceAt } = createSurface(map, TILE)
+  const garden: [number, number][] = []
+  for (let r = -2; r < ROWS + 3; r++)
+    for (let c = -2; c < COLS + 2; c++) if (!isRoad(r, c)) garden.push([tileX(c), tileZ(r)])
+  group.add(infield(garden))
   const lv: Level = {
     boss: false,
     groundAt: (x, z) => (inHole(x, z) ? -100 : surfaceAt(x, z)),
@@ -73,6 +78,11 @@ function buildLevel(map: string[]) {
               Math.PI / 2,
             )
           : roadGeometry
+        if (isCorner) {
+          const { position, uv } = surface.attributes
+          for (let k = 0; k < position.count; k++)
+            uv.setXY(k, position.getX(k) / TILE + Number(right), position.getY(k) / TILE + Number(!down))
+        }
         const road = new THREE.Mesh(surface, type === 'V' ? lavaMaterial : roadMaterial)
         road.rotation.x = -Math.PI / 2
         road.position.set(x, 0.01, z)

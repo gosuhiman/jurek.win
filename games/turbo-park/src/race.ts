@@ -1,7 +1,10 @@
+import { roll } from './bodywork.ts'
 import { raceLength, turboSpeed } from './rules.ts'
-import { bend, heading, moveHighway } from './highway.ts'
+import { center, heading } from './route.ts'
+import { updatePits } from './highway.ts'
+import './valley.ts'
 import { round } from './round.ts'
-import { obstacles, shadow, rows, finish } from './track.ts'
+import { obstacles, shadow, finish } from './track.ts'
 import { $, camera } from './scene.ts'
 import { cars, main, boost } from './garage.ts'
 import { styleCar, jets, car } from './car.ts'
@@ -22,7 +25,13 @@ function prepare() {
     o.passed = false
     const side = [0, -5, 5, 0, 5, -5, 0, 5, -5][(o.at / 50 + round.level * 2) % 9]
     o.lane = side
+    o.group.position.set(side + center(o.at), 0, -o.at)
+    if (o.ramp) {
+      o.group.matrix.setPosition(o.group.position)
+      o.group.matrixWorldNeedsUpdate = true
+    }
   }
+  finish.position.set(center(round.goal), 0, -round.goal)
 }
 prepare()
 function update(dt: number) {
@@ -42,25 +51,18 @@ function update(dt: number) {
     return
   }
   if (round.mode === 'race') {
+    roll(speed * dt)
     round.distance = Math.min(round.goal, round.distance + speed * dt)
     round.x += (round.lane * 5 - round.x) * (1 - Math.exp(-11 * dt))
     $('output').textContent = Math.floor(round.distance) + ' / ' + round.goal + ' m'
     $('progress').value = round.distance
     $('strong').textContent = Math.round(speed * 3.6) + ' km/h'
   }
-  moveRoad()
+  updatePits()
+  finish.visible = round.goal - round.distance < 135
   const { climb, message } = checkObstacles(speed)
   updateFinish(message)
   animateCar(dt, speed, turbo, climb)
-}
-function moveRoad() {
-  moveHighway()
-  finish.position.set(bend(round.goal - round.distance), 0, round.distance - round.goal)
-  finish.visible = round.goal - round.distance < 135
-  rows.forEach((row, i) => {
-    const z = ((round.distance + 4 * i) % 152) - 140
-    row.position.set(bend(-z), 0, z)
-  })
 }
 function checkObstacles(speed: number) {
   let climb = 0
@@ -69,11 +71,6 @@ function checkObstacles(speed: number) {
     const gap = o.at - round.distance
     o.group.visible = o.at < round.goal && gap < 135 && gap > -28
     if (!o.group.visible) continue
-    o.group.position.set(o.lane + bend(gap), 0, -gap)
-    if (o.ramp) {
-      o.group.matrix.setPosition(o.group.position)
-      o.group.matrixWorldNeedsUpdate = true
-    }
     if (o.passed || round.mode !== 'race') continue
     const aligned = Math.abs(round.x - o.lane) < 2.5
     if (o.ramp && gap < Math.max(44, speed * 1.15)) {
@@ -117,19 +114,20 @@ function animateCar(dt: number, speed: number, turbo: boolean, climb: number) {
   round.hit = Math.max(0, round.hit - dt)
   round.jump = Math.max(0, round.jump - dt * Math.max(1, speed / 36))
   const t = 1 - round.jump / 1.12
-  car.position.set(round.x, round.jump ? 2 * (1 - t) + 14 * t * (1 - t) : climb, 0)
+  const s = round.distance
+  car.position.set(center(s) + round.x, round.jump ? 2 * (1 - t) + 14 * t * (1 - t) : climb, -s)
   car.rotation.x = round.jump ? 0.35 - 0.64 * t : climb > 0 ? 0.23 : 0
   car.rotation.y = heading(round.distance) + (round.x - round.lane * 5) * 0.064
   car.rotation.z = (round.x - round.lane * 5) * 0.027
   car.visible = round.hit <= 0 || Math.floor(round.hit * 12) % 2 === 0
-  shadow.position.set(round.x, 0.045, 0)
+  shadow.position.set(car.position.x, 0.045, -s)
   shadow.rotation.y = car.rotation.y
   for (const jet of jets) {
     jet.visible = turbo && round.mode === 'race'
     jet.scale.z = 1.8 + 0.6 * Math.sin(round.now * 48)
-    jet.position.z = 2.2 + jet.scale.z / 2
+    jet.position.z = 2.42 + jet.scale.z / 2
   }
-  camera.position.set(bend(-10.5) + round.x * 0.42, 6.6, 10.5)
-  camera.lookAt(bend(9) + round.x * 0.38, 1, -9)
+  camera.position.set(center(s - 10.5) + round.x * 0.42, 5.4, 10.5 - s)
+  camera.lookAt(center(s + 9) + round.x * 0.38, 1.15, -s - 9)
 }
 export { prepare, update }

@@ -1,11 +1,15 @@
+import { sunset } from './sunset.ts'
 import * as T from 'three'
 import type * as C from 'cannon-es'
 import { sun, part, cube, cyan } from './scene.ts'
 
 const park = new T.Scene()
+park.add(sunset())
 park.fog = new T.Fog(0xff9575, 95, 250)
-park.add(sun.clone(), new T.HemisphereLight(0xfffaff, 0xd398ff, 1.8))
+export const parkLight = sun.clone()
+park.add(parkLight, parkLight.target, new T.HemisphereLight(0xfffaff, 0xd398ff, 1.8))
 const lot = part(park, 0x423958, 0, -0.5, 0, 480, 1, 480)
+lot.receiveShadow = true
 lot.material.onBeforeCompile = (shader) => {
   shader.fragmentShader = shader.fragmentShader.replace(
     '#include <map_fragment>',
@@ -36,6 +40,7 @@ function tower(cx: number, cz: number, kind: number) {
       const x = cx + (n - 1 + row * 0.5) * 2.5
       const y = 1.25 + row * (kind === 2 ? 2.16 : 2.5)
       const m = part(park, palette[(row + n + kind) % 4], x, y, cz, 2.48, 2.48, 2.48, false, geo)
+      m.castShadow = true
       m.material.name = ['Crate', 'Drum', 'Ball'][kind]
       pieces.push({ m, start: m.position.clone(), body: null })
     }
@@ -53,6 +58,7 @@ for (let i = -3; i <= 3; i++)
     park.add(ramp)
     ramps.push(ramp)
     const surface = part(ramp, 0x02c899, 0, 2, 0, 13, 0.22, 16.49)
+    surface.castShadow = surface.receiveShadow = true
     surface.rotation.x = Math.atan(0.25)
     for (let k = -1; k <= 1; k++)
       for (const side of [-1, 1]) {

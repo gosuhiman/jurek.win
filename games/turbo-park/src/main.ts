@@ -1,9 +1,9 @@
 import { surfaces } from '../../../graphics/surfaces.ts'
 import * as T from 'three'
-import { camera, scene, renderer } from './scene.ts'
-import './car.ts'
+import { camera, scene, renderer, trackLight, sun } from './scene.ts'
+import { car } from './car.ts'
 import './track.ts'
-import { park } from './park.ts'
+import { park, parkLight } from './park.ts'
 import { round } from './round.ts'
 import { update } from './race.ts'
 import { picker } from './modes.ts'
@@ -27,6 +27,7 @@ renderer.setAnimationLoop(() => {
   if (garage.open || picker.open) return
   round.now += elapsed
   update(Math.min(elapsed, 0.05))
+  trackLight(round.free ? parkLight : sun, car.position.x, car.position.z)
   textureScene(round.free ? park : scene)
   renderer.render(round.free ? park : scene, camera)
 })

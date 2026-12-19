@@ -1,3 +1,4 @@
+import { nebula } from './nebula.ts'
 import * as T from 'three'
 
 function $<K extends keyof HTMLElementTagNameMap>(selector: K): HTMLElementTagNameMap[K]
@@ -15,5 +16,5 @@ camera.position.z = 40
 scene.add(new T.HemisphereLight(0xfffaff, 0x8480ff, 1.55))
 const sun = new T.DirectionalLight(0xfff4e3, 2.25)
 sun.position.set(-4, 6, 4)
-scene.add(sun)
+scene.add(sun, nebula())
 export { scene, renderer, camera, $ }

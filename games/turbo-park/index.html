@@ -20,7 +20,8 @@ button{color:white;background:#211641ed;border:2px solid #977ad6;border-radius:1
 #boost{width:53%;color:#7dfafa;border-color:currentColor}
 button:active{background:#8348b2}
 @media(max-width:520px){header{font-size:14px}}
-#garage{position:fixed;left:50%;bottom:max(36%,185px);transform:translateX(-50%);width:auto;padding:5px 12px;font-size:14px;border:1px solid #fff9}
+#garage{position:fixed;left:2%;top:calc(15% + 50px);width:auto;padding:7px 12px;font-size:14px;border:1px solid #fff9}
+@media(max-width:600px){#garage{font-size:11px;padding:6px;max-width:45%}}
 dialog{background:#211641;color:white;border:2px solid #7dfafa;border-radius:20px;width:min(440px,93%);padding:20px}
 dialog::backdrop{background:#110923bb}
 dialog div{padding:9px 0;border-bottom:1px solid #ffffff36;font-size:16px}
@@ -37,7 +38,7 @@ dialog button{width:90%;margin-top:16px}
 @media(max-height:600px){
   header{top:4px;width:55%;font-size:12px;padding:5px}
   #play,#change{top:55px!important;font-size:12px!important;padding:5px!important}
-  #garage{bottom:42%;font-size:12px}
+  #garage{top:90px;font-size:12px}
   main{top:58px;width:52%;font-size:14px}
   h1{font-size:32px}
   footer{bottom:8px;width:60%}

@@ -54,7 +54,14 @@ const hunterMaterial = new THREE.MeshStandardMaterial({
 ghostMaterial.name = hunterMaterial.name = 'Spectre'
 const eyeMaterial = new THREE.MeshBasicMaterial({ color: 0x231439 })
 const ghostHeadGeometry = new THREE.SphereGeometry(0.4, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2)
-const ghostSkirtGeometry = new THREE.CylinderGeometry(0.4, 0.45, 0.4, 16, 1, true)
+const ghostSkirtGeometry = new THREE.CylinderGeometry(0.4, 0.45, 0.4, 40, 5, true)
+const hem = ghostSkirtGeometry.attributes.position
+for (let i = 0; i < hem.count; i++) {
+  const a = Math.atan2(hem.getX(i), hem.getZ(i)),
+    wave = (0.5 - hem.getY(i) / 0.4) ** 2
+  hem.setY(i, hem.getY(i) + 0.07 * Math.cos(8 * a) * wave)
+}
+ghostSkirtGeometry.computeVertexNormals()
 const eyeGeometry = new THREE.SphereGeometry(0.07, 8, 8)
 const sharedGeometries = new Set<THREE.BufferGeometry>([
   tileGeometry,

@@ -11,14 +11,33 @@ function pattern(paint: (ctx: CanvasRenderingContext2D) => void) {
 }
 export const barrier = new T.MeshStandardMaterial({
   map: pattern((ctx) => {
-    for (let i = 0; i < 8; i++) {
-      ctx.fillStyle = i % 2 ? '#fff5dc' : '#ec2841'
-      ctx.fillRect(i * 32, 0, 32, 256)
+    for (let i = 0; i < 2; i++) {
+      const x = i * 128
+      ctx.fillStyle = i ? '#fff5dc' : '#ec2841'
+      ctx.fillRect(x, 0, 128, 256)
+      ctx.fillStyle = '#19273c'
+      ctx.fillRect(x, 152, 128, 104)
+      ctx.fillRect(x, 7, 128, 10)
+      ctx.fillStyle = '#ffcb48'
+      ctx.fillRect(x + 12, 9, 30, 5)
+      ctx.fillRect(x + 86, 9, 30, 5)
+      ctx.fillStyle = '#33162844'
+      ctx.fillRect(x, 17, 2, 135)
+      for (const dx of [10, 118])
+        for (const y of [28, 141]) {
+          ctx.fillStyle = '#49526a'
+          ctx.beginPath()
+          ctx.arc(x + dx, y, 3, 0, Math.PI * 2)
+          ctx.fill()
+          ctx.fillStyle = '#eef8ff'
+          ctx.fillRect(x + dx - 1, y - 2, 2, 2)
+        }
     }
   }),
   side: T.DoubleSide,
 })
 
+barrier.map!.wrapS = T.RepeatWrapping
 export const paving = pattern((ctx) => {
   ctx.fillStyle = '#41445a'
   ctx.fillRect(0, 0, 256, 256)

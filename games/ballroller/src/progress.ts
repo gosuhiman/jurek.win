@@ -14,6 +14,7 @@ function loadLevel(index: number) {
   if (round.level) {
     scene.remove(round.level.group)
     round.level.group.traverse((o) => {
+      if (o instanceof THREE.InstancedMesh) o.dispose()
       if (o instanceof THREE.Mesh && o.geometry !== roadGeometry && !sharedGeometries.has(o.geometry))
         o.geometry.dispose()
     })

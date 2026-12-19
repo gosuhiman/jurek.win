@@ -14,6 +14,29 @@ const MENU_SIGN = 0x9c27b0 // fioletowa tabliczka: w tym domku wybierasz swiat
 
 // Domek. "target" mowi, do jakiego swiata prowadzi (bez niego w srodku wybierasz swiat),
 // a "signColor" to kolor tabliczki nad drzwiami.
+function timberRoof(house: THREE.Group, color: number) {
+  const beams = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(),
+    new THREE.MeshStandardMaterial({ name: 'Oak' }),
+    14,
+  )
+  let index = 0
+  function beam(x: number, y: number, z: number, w: number, h: number, d: number, tint: number) {
+    beams.setMatrixAt(index, new THREE.Matrix4().makeScale(w, h, d).setPosition(x, y, z))
+    beams.setColorAt(index++, new THREE.Color(tint))
+  }
+  for (let step = 0; step < 6; step++) {
+    const size = 4.88 - step * 0.8
+    beam(0, 3.14 + step * 0.34, 0, size, 0.35, size, color)
+  }
+  beam(0, 2.88, 0, 4.52, 0.23, 4.52, 0x522d32)
+  for (const x of [-1.94, 1.94]) for (const z of [-1.94, 1.94]) beam(x, 1.45, z, 0.24, 2.9, 0.24, 0x684039)
+  beam(0, 0.085, 2.23, 1.43, 0.17, 0.48, 0xbca088)
+  for (const x of [-0.51, 0.51]) beam(x, 0.88, 2.045, 0.13, 1.76, 0.18, 0x482733)
+  beams.castShadow = beams.receiveShadow = true
+  house.add(beams)
+}
+
 export function addHouse(
   world: World,
   x: number,
@@ -28,14 +51,7 @@ export function addHouse(
   walls.receiveShadow = true
   house.add(walls)
 
-  const roof = new THREE.Mesh(
-    new THREE.ConeGeometry(HOUSE_SIZE * 0.85, 2, 4),
-    new THREE.MeshStandardMaterial({ color: pick(ROOF_COLORS) }),
-  )
-  roof.position.y = 4
-  roof.rotation.y = Math.PI / 4
-  roof.castShadow = true
-  house.add(roof)
+  timberRoof(house, pick(ROOF_COLORS))
   const chimney = makeBox(0.55, 1.58, 0.55, 0x874936)
   chimney.position.set(1.18, 4, -0.54)
   house.add(chimney)
@@ -93,14 +109,7 @@ export function addLockedHouse(world: World, x: number, z: number, target: strin
   const walls = makeBox(HOUSE_SIZE, 3, HOUSE_SIZE, 0x111111)
   walls.position.y = 1.5
   house.add(walls)
-  const roof = new THREE.Mesh(
-    new THREE.ConeGeometry(HOUSE_SIZE * 0.85, 2, 4),
-    new THREE.MeshStandardMaterial({ color: 0x1f1b31 }),
-  )
-  roof.position.y = 4
-  roof.rotation.y = Math.PI / 4
-  roof.castShadow = true
-  house.add(roof)
+  timberRoof(house, 0x1f1b31)
   const door = makeBox(0.9, 1.7, 0.1, 0x3b1408)
   door.position.set(0, 0.85, HOUSE_SIZE / 2)
   house.add(door)

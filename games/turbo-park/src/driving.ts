@@ -1,3 +1,4 @@
+import { roll } from './bodywork.ts'
 import type * as C from 'cannon-es'
 import * as T from 'three'
 import { round } from './round.ts'
@@ -85,6 +86,7 @@ function driveFree(dt: number) {
   const pitch = grounded
     ? Math.atan2(chassis.velocity.y, Math.abs(round.v) + 1)
     : T.MathUtils.clamp(chassis.velocity.y * 0.019, -0.3, 0.3)
+  roll(round.v * dt)
   car.position.set(round.px, round.height, round.pz)
   car.rotation.order = 'YXZ'
   car.rotation.set(pitch, -round.angle, -steer * 0.035)

@@ -20,6 +20,8 @@ function spottedCaps() {
 export function mushrooms(clearing: T.Group) {
   const cap = new T.SphereGeometry(0.24, 14, 7, 0, Math.PI * 2, 0, Math.PI * 0.53)
   const stalk = new T.CylinderGeometry(0.065, 0.105, 0.32, 10)
+  const gills = new T.ConeGeometry(0.239, 0.081, 20)
+  const collar = new T.TorusGeometry(0.078, 0.021, 6, 14)
   const spots = spottedCaps()
   const cream = new T.MeshStandardMaterial({ color: 0xffe5b3 })
   for (const side of [-1, 1])
@@ -30,7 +32,13 @@ export function mushrooms(clearing: T.Group) {
       top.scale.y = 0.74
       const stem = new T.Mesh(stalk, cream)
       stem.position.y = 0.16
-      group.add(top, stem)
+      const skirt = new T.Mesh(gills, cream)
+      skirt.rotation.x = Math.PI
+      skirt.position.y = 0.24
+      const ring = new T.Mesh(collar, cream)
+      ring.rotation.x = Math.PI / 2
+      ring.position.y = 0.159
+      group.add(top, stem, skirt, ring)
       group.position.set(side * (3.46 + i * 0.29), -0.32, 0.45 - (i % 2) * 0.34)
       group.rotation.z = side * (i - 1) * 0.23
       group.scale.setScalar(i === 1 ? 1.32 : 0.76)

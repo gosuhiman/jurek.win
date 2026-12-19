@@ -1,3 +1,4 @@
+import { summit } from './alpine.ts'
 import { sparks } from '../../../graphics/particles.ts'
 import { flowTexture, lavaGLSL } from '../../../graphics/magma.ts'
 import { crystal } from './gems.ts'
@@ -144,13 +145,21 @@ const peaks = Array.from({ length: 9 }, (_, i) => {
   const peak = new THREE.Group()
   mine.add(peak)
   const height = 22 + ((i * 13) % 21)
-  for (const ratio of [1, 0.26]) {
-    const cone = new THREE.Mesh(
-      new THREE.ConeGeometry(23 * ratio, height * ratio, 5),
-      new THREE.MeshLambertMaterial({ color: ratio === 1 ? 0x6256a8 : 0xeaefff, flatShading: true }),
+  peak.add(summit(i, height))
+  if (i % 2 === 0) {
+    const cloud = new THREE.InstancedMesh(
+      new THREE.IcosahedronGeometry(1, 1),
+      new THREE.MeshLambertMaterial({ name: 'Snow', color: 0xe4f6ff }),
+      7,
     )
-    cone.position.y = height * (1 - ratio / 2) + (ratio < 1 ? 0.35 : 0)
-    peak.add(cone)
+    for (let k = 0; k < 7; k++) {
+      const size = 1.4 + Math.sin(i + k * 7) * 0.89
+      cloud.setMatrixAt(
+        k,
+        new THREE.Matrix4().makeScale(5, size, 2).setPosition(3 * k - 9, 43 + (i % 5) * 2 + size, -12),
+      )
+    }
+    peak.add(cloud)
   }
   peak.position.set(0, -9, -42 + (i % 2) * 4)
   return peak
@@ -160,6 +169,14 @@ mine.add(house)
 box(house, 0xe6904e, 0, 9, 23, 18, -4, 9)
 box(house, 0x512849, 0, 6, 6, 12, 1)
 for (const x of [-7, 7]) box(house, 0xffee74, x, 10, 4, 5, 1)
+for (const x of [-7, 7]) {
+  box(house, 0x803b43, x, 10, 0.44, 5.1, 1.25)
+  box(house, 0x803b43, x, 10, 4.1, 0.44, 1.25)
+  box(house, 0xffdb97, x, 7.36, 5.2, 0.56, 1.45)
+}
+box(house, 0x923b35, 0, 17.55, 28, 1.1, -4, 15.6)
+box(house, 0x71354b, 7, 23, 3, 7, -4, 3)
+box(house, 0xb85b53, 7, 26.5, 4, 1, -4, 4)
 const roof = new THREE.Mesh(
   new THREE.ConeGeometry(20, 11, 4),
   new THREE.MeshLambertMaterial({ color: 0xd43a44 }),

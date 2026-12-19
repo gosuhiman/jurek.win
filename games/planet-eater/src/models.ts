@@ -134,6 +134,11 @@ for (let i = -1; i <= 11; i++) models[i] = makeModel(i)
 function spacecraft(kind: string) {
   const ship = new T.Group()
   if (kind === 'satellite') {
+    add(ship, new T.CylinderGeometry(0.07, 0.1, 0.38, 8), painted(0xe4ebfc), 0, 0.64)
+    add(ship, new T.CylinderGeometry(0.45, 0.09, 0.22, 16), painted(0xe2edff), 0, 0.74)
+    add(ship, new T.SphereGeometry(0.09, 10, 6), solid(0xff4664), 0, 0.95)
+    add(ship, new T.BoxGeometry(1.27, 0.13, 0.14), painted(0xb7bed1))
+    add(ship, new T.CylinderGeometry(0.18, 0.22, 0.21, 12), painted(0x69718a), 0, -0.55)
     add(ship, new T.BoxGeometry(0.74, 1, 0.6), painted(0xffcb43))
     for (const side of [-1, 1]) {
       add(ship, new T.BoxGeometry(0.74, 0.84, 0.16), solid(0x56baff), side * 0.78)
@@ -143,7 +148,10 @@ function spacecraft(kind: string) {
   } else if (kind === 'ufo') {
     add(ship, new T.SphereGeometry(0.64, 16, 12), painted(0x71ffe4), 0, 0.19)
     add(ship, new T.SphereGeometry(1, 20, 10), painted(0xc069ff)).scale.y = 0.38
-    for (const x of [-0.6, 0, 0.6]) add(ship, new T.SphereGeometry(0.12, 8, 6), solid(0xffef64), x, 0, 0.95)
+    add(ship, new T.CylinderGeometry(0.64, 0.73, 0.11, 24), painted(0x362578), 0, 0.29)
+    add(ship, new T.CylinderGeometry(1.02, 1.02, 0.15, 28), painted(0x514386))
+    for (const x of [-0.84, -0.46, 0, 0.46, 0.84])
+      add(ship, new T.SphereGeometry(0.095, 8, 6), solid(0xffef64), x, 0, Math.sqrt(1 - x * x) + 0.028)
   } else {
     add(ship, new T.ConeGeometry(0.54, 1.8, 12), solid(0x46bfff), 0, -0.7).rotation.z = Math.PI
     add(ship, new T.IcosahedronGeometry(0.78, 1), painted(0xbbfaff), 0, 0.25)

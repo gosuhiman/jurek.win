@@ -385,6 +385,27 @@ const boardStyles = {
   sea: { map: oak, palette: [0x70c7ce, 0xabe4dd, 0xffedc4, 0xb0ebe8] },
   acid: { map: plate, palette: [0xc5c4db, 0xdbe8ff, 0xd7d3e2, 0xe2e6ef] },
 }
+const pegShape = new T.CylinderGeometry(0.036, 0.042, 0.022, 8)
+const fastener = new T.MeshStandardMaterial({ name: 'Metal', color: 0x534346, metalness: 0.48 })
+const braceShape = new T.BoxGeometry()
+const braceFinish = new T.MeshStandardMaterial({ name: 'Oak', color: 0x996145, map: bark })
+
+function joinBoards(parent: T.Object3D, a: number, b: number, w: number, y: number, count: number) {
+  const pegs = new T.InstancedMesh(pegShape, fastener, count * 2)
+  const beams = new T.InstancedMesh(braceShape, braceFinish, 2)
+  const matrix = new T.Matrix4()
+  for (let j = 0; j < 2; j++) {
+    const x = (j ? 1 : -1) * (w * 0.5 - 0.19)
+    beams.setMatrixAt(j, matrix.makeScale(0.18, 0.22, b - a - 0.07).setPosition(x, y - 0.33, -(a + b) / 2))
+    for (let i = 0; i < count; i++) {
+      const z = -a - ((i + 0.5) * (b - a)) / count
+      pegs.setMatrixAt(i * 2 + j, matrix.makeTranslation(x, y - 0.002, z))
+    }
+  }
+  beams.castShadow = beams.receiveShadow = true
+  parent.add(pegs, beams)
+}
+
 export function addBoards(
   platform: T.Object3D,
   a: number,
@@ -403,6 +424,7 @@ export function addBoards(
     return { transform, tint: new T.Color(palette[i % palette.length]) }
   })
   scatter(platform, 'Board', placements)
+  joinBoards(platform, a, b, width, height, count)
   if (style !== 'meadow')
     for (const part of platform.children) {
       if (!isArtMesh(part) || part.material.name !== 'Oak') continue

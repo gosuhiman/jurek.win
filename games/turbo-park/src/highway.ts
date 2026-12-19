@@ -2,23 +2,12 @@ import { sparks, seconds } from '../../../graphics/particles.ts'
 import { flowTexture, lavaGLSL } from '../../../graphics/magma.ts'
 import * as T from 'three'
 import { scene } from './scene.ts'
-import { raceLength } from './rules.ts'
+import { center, routeEnd } from './route.ts'
 import { round } from './round.ts'
-
-// The longitudinal coordinate is also the race distance used for collisions.
-function center(s: number) {
-  return 10 * Math.sin(s / 45) + 6 * Math.cos(s / 30)
-}
-export function bend(ahead: number) {
-  return center(round.distance + ahead) - center(round.distance)
-}
-export function heading(s: number) {
-  return -Math.atan((10 / 45) * Math.cos(s / 45) - 0.2 * Math.sin(s / 30))
-}
 
 const highway = new T.Group()
 scene.add(highway)
-const end = raceLength(5) + 155
+const end = routeEnd
 function strip(profile: number[][], material: T.Material) {
   const pos: number[] = [],
     uv: number[] = [],
@@ -41,7 +30,10 @@ function strip(profile: number[][], material: T.Material) {
   geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
   geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
   geo.setIndex(index)
-  highway.add(new T.Mesh(geo, material))
+  geo.computeVertexNormals()
+  const ribbon = new T.Mesh(geo, material)
+  ribbon.receiveShadow = true
+  highway.add(ribbon)
 }
 
 const pixels = new Uint8Array(256 * 256)
@@ -53,7 +45,7 @@ grit.minFilter = T.LinearMipmapLinearFilter
 grit.magFilter = T.LinearFilter
 grit.needsUpdate = true
 const goal = { value: 0 }
-const asphalt = new T.MeshBasicMaterial()
+const asphalt = new T.MeshStandardMaterial({ roughness: 0.88 })
 asphalt.onBeforeCompile = (shader) => {
   Object.assign(shader.uniforms, {
     grit: { value: grit },
@@ -130,11 +122,10 @@ for (const side of [-1, 1])
 const ash = sparks(T, 'lava', 185)
 ash.scale.set(14, 2.8, 13)
 scene.add(ash)
-export function moveHighway() {
-  highway.position.set(-center(round.distance), 0, round.distance)
+export function updatePits() {
   const pit = 100 + 200 * Math.floor((round.distance + 72) / 200)
   const gap = pit + 7 - round.distance
   ash.visible = pit < round.goal && gap < 130 && gap > -20
-  ash.position.set(bend(gap), 0.09, -gap)
+  ash.position.set(center(pit + 7), 0.09, -pit - 7)
   goal.value = round.goal
 }

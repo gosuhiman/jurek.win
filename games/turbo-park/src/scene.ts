@@ -1,3 +1,4 @@
+import { sunset } from './sunset.ts'
 import * as T from 'three'
 
 function $<K extends keyof HTMLElementTagNameMap>(selector: K): HTMLElementTagNameMap[K]
@@ -11,11 +12,23 @@ const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(57, 1, 0.1, 320)
 const renderer = new T.WebGLRenderer({ antialias: true, alpha: true })
 document.body.appendChild(renderer.domElement)
-scene.fog = new T.Fog(0xff9575, 42, 150)
+scene.fog = new T.Fog(0xff9069, 56, 170)
 scene.add(new T.HemisphereLight(0xfffaff, 0xd398ff, 1.8))
 const sun = new T.DirectionalLight(0xffebcc, 2.4)
 sun.position.set(-5, 9, 4)
-scene.add(sun)
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = T.PCFShadowMap
+sun.castShadow = true
+Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 28, bottom: -28, near: 1, far: 120 })
+sun.shadow.camera.updateProjectionMatrix()
+sun.shadow.mapSize.set(1024, 1024)
+sun.shadow.normalBias = 0.035
+sun.shadow.bias = -0.0002
+scene.add(sun, sun.target)
+export function trackLight(light: T.DirectionalLight, x: number, z: number) {
+  light.target.position.set(x, 0, z - 8)
+  light.position.set(x + 25, 32, z - 35)
+}
 function resize() {
   camera.aspect = innerWidth / innerHeight
   camera.fov = Math.max(57, Math.min(92, 62 / camera.aspect))
@@ -25,8 +38,7 @@ function resize() {
 }
 window.onresize = resize
 resize()
-const cube = new T.BoxGeometry(),
-  wheel = new T.CylinderGeometry(0.46, 0.46, 0.39, 20)
+const cube = new T.BoxGeometry()
 function part(
   parent: T.Object3D,
   color: number,
@@ -49,21 +61,5 @@ function part(
 const dark = 0x17122d,
   cyan = 0x4fffee,
   yellow = 0xffb400
-const disc = part(scene, 0xffed94, 0, 20, -170, 24, 24, 1, true, new T.CircleGeometry(1, 64))
-disc.material.fog = false
-disc.material.onBeforeCompile = (shader) => {
-  shader.vertexShader =
-    'varying float height;\n' +
-    shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nheight=uv.y;')
-  shader.fragmentShader =
-    'varying float height;\n' +
-    shader.fragmentShader.replace(
-      '#include <color_fragment>',
-      `
- if(height<.46&&fract(height*15.)<(.46-height)*1.1)discard;
- diffuseColor.rgb=mix(vec3(1.,.11,.15),vec3(1.,.94,.37),smoothstep(.04,.77,height));
- `,
-    )
-}
-part(scene, 0x762850, 0, -0.6, -55, 400, 1, 200)
-export { scene, part, yellow, dark, cyan, wheel, $, camera, sun, cube, renderer }
+scene.add(sunset())
+export { scene, part, yellow, dark, cyan, $, camera, sun, cube, renderer }

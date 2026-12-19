@@ -1,6 +1,6 @@
-import { bend } from './highway.ts'
+import { center } from './route.ts'
 import * as T from 'three'
-import { scene, part, cyan, dark } from './scene.ts'
+import { scene, part, dark } from './scene.ts'
 
 const shade = new T.MeshBasicMaterial({ transparent: true, depthWrite: false, color: 0x100b23 })
 shade.onBeforeCompile = (shader) => {
@@ -24,31 +24,6 @@ contact.rotation.x = -Math.PI / 2
 shadow.position.y = 0.045
 shadow.add(contact)
 scene.add(shadow)
-const rows: T.Group[] = []
-for (let i = 0; i < 38; i++) {
-  const row = new T.Group()
-  rows.push(row)
-  scene.add(row)
-  for (const side of [-1, 1]) {
-    if (i % 3 === 0) {
-      part(row, dark, side * 8, 1, 0, 0.21, 2, 0.21)
-      part(row, cyan, side * 8, 2, 0, 0.25, 0.86, 0.25, true)
-      const height = 5 + Math.random() * 18
-      part(
-        row,
-        0x602857,
-        side * (22 + Math.random() * 18),
-        height / 2 - 2,
-        0,
-        15,
-        height,
-        15,
-        false,
-        new T.ConeGeometry(1, 1, 5),
-      )
-    }
-  }
-}
 const obstacles: { group: T.Group; at: number; lane: number; ramp: boolean; passed: boolean }[] = []
 for (let i = 1; i <= 29; i++) {
   const at = i * 50,
@@ -58,7 +33,20 @@ for (let i = 1; i <= 29; i++) {
   scene.add(group)
   if (ramp) {
     const slope = part(group, 0x03b899, 0, 1, 4, 4.9, 0.15, 8.25, true)
-    slope.rotation.x = 0.245
+    slope.rotation.x = Math.atan(0.25)
+    slope.castShadow = true
+    const panel = new T.Shape()
+    panel.moveTo(0, 0)
+    panel.lineTo(8, 0)
+    panel.lineTo(0, 2)
+    panel.closePath()
+    for (const side of [-1, 1]) {
+      const wall = part(group, 0x214054, side * 2.39, 0, 0, 1, 1, 1, false, new T.ShapeGeometry(panel))
+      wall.rotation.y = -Math.PI / 2
+      wall.material.side = T.DoubleSide
+      part(group, 0x92ffdc, side * 2.32, 1.09, 4, 0.095, 0.07, 8.23, true).rotation.x = slope.rotation.x
+    }
+    part(group, 0x204163, 0, 0.98, 0, 4.78, 1.96, 0.06)
     for (let k = 0; k < 3; k++)
       for (const side of [-1, 1]) {
         const arrow = part(group, 0xf5ff98, side * 0.77, 1.78 - k * 0.5, 1.5 + k * 2, 1.9, 0.12, 0.48, true)
@@ -67,14 +55,18 @@ for (let i = 1; i <= 29; i++) {
         arrow.rotation.y = -side * 0.53
       }
   } else {
-    part(group, 0xdd2140, 0, 0.88, 0, 4.3, 1.76, 1.1)
+    part(group, 0xdd2140, 0, 0.88, 0, 4.3, 1.76, 1.1).castShadow = true
+    for (const sign of [-1, 1]) {
+      part(group, dark, sign * 1.63, 0.105, 0, 0.62, 0.21, 1.62)
+      part(group, 0xffb93c, sign * 1.86, 1.85, 0, 0.26, 0.23, 0.26, true)
+    }
     for (let k = -1; k <= 1; k++)
       part(group, 0xfff5dc, k * 1.32, 0.9, 0.57, 0.53, 1.68, 0.05, true).rotation.z = -0.42
   }
   // Shear the eight-metre ramp so both ends stay centered in its lane.
   if (ramp) {
     group.matrixAutoUpdate = false
-    group.matrix.makeShear(0, 0, 0, 0, (bend(at - 8) - bend(at)) / 8, 0)
+    group.matrix.makeShear(0, 0, 0, 0, (center(at - 8) - center(at)) / 8, 0)
   }
   obstacles.push({ group, at, lane, ramp, passed: false })
 }
@@ -84,4 +76,4 @@ for (const side of [-1, 1]) part(finish, dark, side * 7.7, 3, 0, 0.49, 6, 0.49)
 for (let i = 0; i < 20; i++)
   for (let j = 0; j < 2; j++)
     part(finish, (i + j) % 2 ? dark : 0xffffff, i * 0.8 - 7.6, 5.5 + j * 0.8, 0, 0.8, 0.8, 0.48, true)
-export { obstacles, shadow, rows, finish }
+export { obstacles, shadow, finish }
