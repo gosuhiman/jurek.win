@@ -1,3 +1,4 @@
+import { steel } from './gems.ts'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { scene } from './scene.ts'
@@ -69,7 +70,13 @@ for (const x of [-5, 5]) {
   }
   for (const y of [7, 12]) oval(cart, 0xb9edff, x, y, 5, 0.6, 0.6, 0.5)
 }
-box(cart, 0x255492, 0, 9, 17, 10, 0, 10)
+box(cart, 0x255492, 0, 9, 17, 10, 0, 10).material.map = steel()
+for (const x of [-6.6, 6.6]) {
+  box(cart, 0x16355f, x, 9, 1, 9, 5, 1)
+  for (const y of [6, 9, 12]) oval(cart, 0xffcb45, x, y, 5.6, 0.36, 0.36, 0.22)
+}
+for (const x of [-7, 7]) box(cart, 0x89b8de, x, 4.7, 3, 1, 0, 11)
+for (let i = -1; i <= 1; i++) box(cart, 0xce6010, i * 1.65, 23, -0.2, 0.6, 4.8, 7.5)
 box(cart, 0x8ddbef, 0, 14, 19, 2, 0, 12)
 box(cart, 0xffb529, 0, 9, 5, 5, 5).rotation.z = Math.PI / 4
 oval(cart, 0xffbd89, 0, 19, 0, 5, 5, 4.7)

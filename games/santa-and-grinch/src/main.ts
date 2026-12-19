@@ -1,3 +1,4 @@
+import { frostTime } from './winter.ts'
 import * as T from 'three'
 import { camera, scene, renderer } from './scene.ts'
 import './characters.ts'
@@ -15,6 +16,7 @@ renderer.setAnimationLoop((ms) => {
   if (round.state !== 'ready' && round.state !== 'end') {
     update(dt)
   }
+  frostTime.value = ms * 0.001
   fly(dt)
   monster.visible = round.state === 'aim' && round.kind === 'monster'
   bomb.visible = round.state === 'aim' && round.kind === 'bomb'

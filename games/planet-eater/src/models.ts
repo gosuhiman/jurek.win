@@ -1,3 +1,4 @@
+import { planet } from './surfaces.ts'
 import * as T from 'three'
 import { scene } from './scene.ts'
 
@@ -70,6 +71,9 @@ function makeModel(type: number) {
   if (type === -1) {
     add(group, new T.SphereGeometry(0.45, 16, 16), painted(0xffffff)).scale.y = 1.86
     add(group, new T.ConeGeometry(0.42, 0.56, 24), painted(0xff3458), 0, 0.65)
+    add(group, new T.TorusGeometry(0.25, 0.047, 8, 20), painted(0xffbe29), 0, 0.08, 0.428)
+    add(group, new T.SphereGeometry(0.062, 8, 6), solid(0xf8ffff), -0.08, 0.15, 0.59)
+    add(group, new T.CylinderGeometry(0.28, 0.34, 0.19, 12), painted(0x485575), 0, -0.685)
     add(group, new T.SphereGeometry(0.24, 16, 12), solid(0x2884cc), 0, 0.08, 0.37)
     for (const side of [-1, 1])
       add(group, new T.ConeGeometry(0.22, 0.62, 8), painted(0xff3458), side * 0.4, -0.44)
@@ -100,35 +104,22 @@ function makeModel(type: number) {
       p.setXYZ(i, v.x, v.y, v.z)
     }
     geo.computeVertexNormals()
+    for (const [x, y, z, r] of [
+      [-0.36, 0.36, 0.83, 0.21],
+      [0.38, -0.2, 0.88, 0.14],
+      [0.16, 0.52, 0.79, 0.095],
+    ]) {
+      const crater = add(group, new T.TorusGeometry(r, 0.044, 6, 10), painted(0x745456), x, y, z)
+      crater.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), crater.position.clone().normalize())
+    }
     add(group, geo, new T.MeshStandardMaterial({ color: colors[0], flatShading: true }))
   } else {
-    const canvas = document.createElement('canvas')
-    canvas.width = 512
-    canvas.height = 256
-    const ctx = canvas.getContext('2d')!
-    ctx.fillStyle = '#' + colors[type].toString(16).padStart(6, '0')
-    ctx.fillRect(0, 0, 512, 256)
-    for (let i = 0; i < 180; i++) {
-      ctx.fillStyle = i % 3 ? '#ffffff24' : '#49112326'
-      if ([3, 5, 6, 7, 8].includes(type)) ctx.fillRect(0, random(0, 256), 512, random(1, 10))
-      else if (type !== 9) {
-        if (type === 4) ctx.fillStyle = i % 5 ? '#5eef81' : '#ffffff99'
-        if (type === 10) ctx.fillStyle = i % 2 ? '#fff16c88' : '#ff620688'
-        ctx.beginPath()
-        ctx.arc(random(0, 512), random(0, 256), random(2, type === 4 ? 17 : 11), 0, tau)
-        ctx.fill()
-      }
-    }
-    const map = new T.CanvasTexture(canvas)
-    map.colorSpace = T.SRGBColorSpace
-    add(
-      group,
-      new T.SphereGeometry(1, 48, 32),
-      type >= 9 ? new T.MeshBasicMaterial({ map }) : new T.MeshStandardMaterial({ map }),
-    )
+    add(group, new T.SphereGeometry(1, 48, 32), planet(type, colors[type]))
     if (type === 7 || type === 9) {
       const disk = ring(group, 1.08, 0.42, type === 7 ? 0xffdb94 : 0xff7928, 0.91)
       disk.rotation.x = 1.24
+      for (const radius of [1.12, 1.28, 1.42, 1.54])
+        ring(group, radius, 0.026, 0xfff6df, 0.87).rotation.x = 1.24
       group.rotation.z = 0.31
     }
     if (type >= 9) {

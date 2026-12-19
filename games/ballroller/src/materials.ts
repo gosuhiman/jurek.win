@@ -1,3 +1,4 @@
+import { paving } from './finishes.ts'
 import * as THREE from 'three'
 import { GHOSTS_NEEDED } from './levels.ts'
 import { round } from './round.ts'
@@ -17,7 +18,7 @@ const TALL_HEIGHTS = [0.4, 1.0, 1.6, 2.2, 2.8] // wysoki laser — tego nie prze
 const red = new THREE.MeshStandardMaterial({ color: 0xdd2222 })
 const white = new THREE.MeshStandardMaterial({ color: 0xffffff })
 const black = new THREE.MeshStandardMaterial({ color: 0x111111 })
-const roadMaterial = new THREE.MeshStandardMaterial({ color: 0x444444 })
+const roadMaterial = new THREE.MeshStandardMaterial({ map: paving })
 const lavaMaterial = new THREE.MeshStandardMaterial({
   color: 0xff4400,
   emissive: 0xff2200,

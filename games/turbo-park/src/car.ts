@@ -68,14 +68,38 @@ for (const side of [-1, 1]) {
   part(car, yellow, side * 0.97, 1.4, -0.78, 0.11, 0.97, 0.12).rotation.x = -0.93
   part(car, yellow, side * 1.25, 1.17, -0.66, 0.35, 0.17, 0.21)
   part(car, 0x9cadbe, side * 1.26, 1.18, -0.55, 0.27, 0.12, 0.03)
-  part(car, 0x151b26, side * 0.76, 0.41, 2.24, 0.34, 0.15, 0.13)
+  const pipe = new T.CylinderGeometry(0.13, 0.14, 0.26, 16)
+  part(car, 0x8996b6, side * 0.76, 0.42, 2.25, 1, 1, 1, false, pipe).rotation.x = Math.PI / 2
+  part(car, 0x151021, side * 0.76, 0.42, 2.27, 0.74, 1, 0.74, true, pipe).rotation.x = Math.PI / 2
+  part(car, 0x111425, side * 0.76, 0.87, 2.19, 0.67, 0.26, 0.055)
+  part(car, 0xffcbba, side * 0.72, 0.9, 2.235, 0.4, 0.045, 0.02, true)
+  part(car, 0xfff9cb, side * 0.31, 1.748, 0.18, 0.11, 0.008, 1.2, true)
+  for (let i = 0; i < 4; i++) part(car, dark, side * (0.08 + i * 0.135), 0.355, 2.19, 0.05, 0.22, 0.28)
   for (const z of [-1.34, 1.34]) {
     part(car, 0x100e21, side * 1.11, 0.47, z, 1, 1, 1, false, wheel).rotation.z = Math.PI / 2
     part(car, 0xbcc3d4, side * 1.31, 0.47, z, 0.66, 0.05, 0.66, false, wheel).rotation.z = Math.PI / 2
     for (let i = 0; i < 5; i++)
       part(car, 0x323445, side * 1.33, 0.47, z, 0.03, 0.54, 0.046).rotation.x = (i * Math.PI) / 5
   }
-  jets.push(part(car, cyan, side * 0.76, 0.42, 2.57, 0.26, 0.16, 0.73, true))
+  const plume = new T.ConeGeometry(0.5, 1, 16).rotateX(Math.PI / 2)
+  const jet = part(car, cyan, side * 0.76, 0.42, 2.57, 0.32, 0.28, 0.73, true, plume)
+  jet.material.transparent = true
+  jet.material.depthWrite = false
+  jet.material.blending = T.AdditiveBlending
+  jet.material.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      'varying float tail;\n' +
+      shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntail=position.z+.5;')
+    shader.fragmentShader =
+      'varying float tail;\n' +
+      shader.fragmentShader.replace(
+        '#include <color_fragment>',
+        `
+    diffuseColor=vec4(mix(vec3(.82,1.,1.),vec3(.09,.27,1.),smoothstep(.0,.7,tail)),1.-tail*tail);
+   `,
+      )
+  }
+  jets.push(jet)
   for (let i = 0; i < 6; i++) {
     const m = part(
       car,

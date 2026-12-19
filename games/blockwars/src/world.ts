@@ -1,3 +1,4 @@
+import { terrain } from './landscape.ts'
 import type { World } from './types.ts'
 // Swiaty: budowanie mapy, przechodzenie miedzy swiatami i powrot potworow.
 // Opisy swiatow sa w folderze worlds/.
@@ -43,7 +44,7 @@ function buildWorld(name: string) {
 
   const ground = new THREE.Mesh(
     new THREE.BoxGeometry(GROUND_SIZE, 1, GROUND_SIZE),
-    new THREE.MeshStandardMaterial({ color: info.ground }),
+    terrain(info.ground, info.water),
   )
   ground.position.y = -0.5
   ground.receiveShadow = true

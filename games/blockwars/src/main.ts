@@ -1,3 +1,4 @@
+import { tide } from './landscape.ts'
 // Start gry i glowna petla. Ten plik tylko laczy pozostale pliki w calosc:
 //   engine.ts    - scena, kamera, swiatlo          state.ts   - stan gry (serca, rzeczy, swiat)
 //   hero.ts      - bohater                         health.ts  - serca bohatera
@@ -83,5 +84,6 @@ renderer.setAnimationLoop(() => {
   clock.update()
   const dt = Math.min(clock.getDelta(), 0.05)
   update(dt)
+  tide.value = performance.now() / 1000
   renderer.render(scene, camera)
 })

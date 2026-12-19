@@ -1,3 +1,4 @@
+import { crystal } from './gems.ts'
 import * as THREE from 'three'
 import { mine, box } from './mine.ts'
 import { random } from './scene.ts'
@@ -47,10 +48,7 @@ const blocks = Array.from({ length: columns * 4 }, (_, i) => {
   block.add(slab)
   if (!row) box(block, 0x86cc36, 0, 5, 12.2, 2.5, 0, 10)
   for (let j = 0; j < 5; j++) {
-    const ore = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1),
-      new THREE.MeshPhongMaterial({ flatShading: true, shininess: 18, specular: 0xffe6cc }),
-    )
+    const ore = crystal()
     ore.position.set((j - 2) * 1.8, random(-1, 1) + j * 0.6 - 1, 4)
     ore.rotation.set(Math.random(), Math.random(), Math.random())
     ore.scale.set(random(1, 2.4), random(1.3, 3), 1.8)

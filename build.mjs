@@ -18,9 +18,13 @@ for (const { slug, name, description, controls } of games) {
   execSync('npm run build', { cwd, stdio: 'inherit' })
   cpSync(join(cwd, 'dist'), out, { recursive: true })
   const page = join(out, 'index.html')
+  const html = read(page)
+  const withIcon = html.includes('rel="icon"')
+    ? html
+    : html.replace('<title>', '<link rel="icon" href="../star.svg">\n<title>')
   writeFileSync(
     page,
-    read(page).replace(
+    withIcon.replace(
       '</body>',
       `
     <a href="../" style="position:fixed;bottom:12px;right:12px;z-index:9999;background:#123471df;color:white;border:2px solid white;padding:8px 14px;border-radius:20px;text-decoration:none;font:bold 15px system-ui">← Wróć do gier</a>

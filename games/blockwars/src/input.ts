@@ -59,6 +59,7 @@ window.addEventListener('blur', releaseAllKeys)
 // Prawy klawisz myszki = cios, lewy = otworz skrzynie
 window.addEventListener('contextmenu', (e) => e.preventDefault())
 window.addEventListener('mousedown', (e) => {
+  if (e.target && e.target instanceof Element && e.target.closest('#keys')) return
   if (game.menuOpen) return
   if (e.button === 2) punch()
   if (e.button === 0) openChest()

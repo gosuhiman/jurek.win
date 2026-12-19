@@ -1,8 +1,9 @@
+import { barrier } from './finishes.ts'
 import * as THREE from 'three'
 import type { Level } from './types.ts'
 import { TILE, WALL_T, INVISIBLE_WALL_H, WALL_H, red, white } from './materials.ts'
 export function buildWalls(lv: Level) {
-  const blocks: { x: number; z: number; sx: number; sz: number; rot?: number; red: boolean }[] = []
+  const blocks: { x: number; z: number; sx: number; sz: number; red: boolean }[] = []
   // Ścianka z kolorowych klocków (czerwony, biały, czerwony...) od punktu A do punktu B
   function addWall(x1: number, z1: number, x2: number, z2: number) {
     const length = Math.hypot(x2 - x1, z2 - z1)
@@ -29,22 +30,21 @@ export function buildWalls(lv: Level) {
   // Okrągła ścianka (ćwierć koła). (ix, iz) = wewnętrzny róg zakrętu,
   // dirX/dirZ = w którą stronę wygina się łuk
   function addArc(ix: number, iz: number, dirX: number, dirZ: number) {
-    const N = 12 // z ilu klocków jest łuk
-    const step = Math.PI / 2 / N
-    const len = 2 * TILE * Math.sin(step / 2) + 0.1
-    for (let i = 0; i < N; i++) {
-      const a = (i + 0.5) * step
-      const tx = -dirX * Math.sin(a) // kierunek wzdłuż łuku
-      const tz = dirZ * Math.cos(a)
-      blocks.push({
-        x: ix + dirX * TILE * Math.cos(a),
-        z: iz + dirZ * TILE * Math.sin(a),
-        sx: len,
-        sz: WALL_T,
-        rot: Math.atan2(-tz, tx),
-        red: i % 2 === 0,
-      })
-    }
+    const inside = TILE - WALL_T / 2
+    const outside = TILE + WALL_T / 2
+    const profile = [
+      new THREE.Vector2(inside, -1),
+      new THREE.Vector2(inside, WALL_H - 0.09),
+      new THREE.Vector2(inside + 0.09, WALL_H),
+      new THREE.Vector2(outside - 0.09, WALL_H),
+      new THREE.Vector2(outside, WALL_H - 0.09),
+      new THREE.Vector2(outside, -1),
+    ]
+    const curve = new THREE.Mesh(new THREE.LatheGeometry(profile.reverse(), 48, 0, Math.PI / 2), barrier)
+    curve.position.set(ix, 0, iz)
+    curve.scale.set(dirX, 1, dirZ)
+    curve.castShadow = curve.receiveShadow = true
+    lv.group.add(curve)
     lv.arcs.push({ ix, iz, dirX, dirZ })
   }
 
@@ -60,7 +60,7 @@ export function buildWalls(lv: Level) {
         // Ścianka sięga od planszy (y = -1) do swojej wysokości
         matrix.compose(
           new THREE.Vector3(b.x, (WALL_H - 1) / 2, b.z),
-          new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), b.rot || 0),
+          new THREE.Quaternion(),
           new THREE.Vector3(b.sx, WALL_H + 1, b.sz),
         )
         mesh.setMatrixAt(i, matrix)

@@ -11,7 +11,7 @@
 //   O  = dziura na środku drogi (wpadniesz — wracasz na start)
 //   U  = pochyły teren z dziurą (spycha kulkę prosto do dziury!)
 //   D  = dołek (kulka się w nim zaklinowuje — trzeba mocno nacisnąć albo podskoczyć)
-//   .  = nic (szara plansza)
+//   .  = nic (trawa)
 // Żeby zmienić tor albo dodać nowy poziom, wystarczy zmienić te rysunki!
 
 export const LEVELS = [

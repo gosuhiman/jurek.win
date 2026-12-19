@@ -48,18 +48,6 @@ function buildLevel(map: string[]) {
       const h = TILE / 2
       const type = map[r][c]
 
-      if ('RUOD'.includes(type)) {
-        // Pochyły teren, dziura albo dołek
-        group.add(buildBumpyTile(x, z, surfaceAt, inHole))
-      } else {
-        // Ciemny kawałek drogi (albo świecąca lawa)
-        const road = new THREE.Mesh(roadGeometry, type === 'V' ? lavaMaterial : roadMaterial)
-        road.rotation.x = -Math.PI / 2
-        road.position.set(x, 0.01, z)
-        road.receiveShadow = true
-        group.add(road)
-      }
-
       // Czy to zakręt? (droga wchodzi z jednej strony i wychodzi w bok)
       const up = isRoad(r - 1, c),
         down = isRoad(r + 1, c),
@@ -70,6 +58,27 @@ function buildLevel(map: string[]) {
         Number(up) + Number(down) + Number(left) + Number(right) === 2 &&
         (up || down) &&
         (left || right)
+
+      if ('RUOD'.includes(type)) {
+        // Pochyły teren, dziura albo dołek
+        group.add(buildBumpyTile(x, z, surfaceAt, inHole))
+      } else {
+        // Ciemny kawałek drogi (albo świecąca lawa)
+        const surface = isCorner
+          ? new THREE.CircleGeometry(
+              TILE,
+              48,
+              Math.atan2(down ? 1 : -1, right ? -1 : 1) - Math.PI / 4,
+              Math.PI / 2,
+            )
+          : roadGeometry
+        const road = new THREE.Mesh(surface, type === 'V' ? lavaMaterial : roadMaterial)
+        road.rotation.x = -Math.PI / 2
+        road.position.set(x, 0.01, z)
+        if (isCorner) road.position.set(x + (right ? h : -h), 0.01, z + (down ? h : -h))
+        road.receiveShadow = true
+        group.add(road)
+      }
 
       if (isCorner) {
         // Okrągły zakręt: ścianka w kształcie łuku

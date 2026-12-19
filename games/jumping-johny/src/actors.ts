@@ -1,3 +1,4 @@
+import { mushrooms } from './woodland.ts'
 import { hero, makeClearing, prop, dress } from './models.ts'
 import { scene, camera } from './render.ts'
 import { makeEffects } from './effects.ts'
@@ -13,6 +14,7 @@ const effects = makeEffects(scene, camera, hero)
 const actor = makeAnimator(hero)
 const preview = new T.Group()
 const clearing = makeClearing()
+mushrooms(clearing)
 clearing.add(preview)
 scene.add(clearing)
 for (let i = 0; i < 4; i++) {

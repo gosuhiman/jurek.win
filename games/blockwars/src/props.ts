@@ -36,10 +36,23 @@ export function addHouse(
   roof.rotation.y = Math.PI / 4
   roof.castShadow = true
   house.add(roof)
+  const chimney = makeBox(0.55, 1.58, 0.55, 0x874936)
+  chimney.position.set(1.18, 4, -0.54)
+  house.add(chimney)
+  const lip = makeBox(0.71, 0.22, 0.71, 0xffdcb4)
+  lip.position.y = 0.76
+  chimney.add(lip)
+  const foundation = makeBox(4.12, 0.34, 4.12, 0x68505b)
+  foundation.position.y = 0.17
+  house.add(foundation)
 
   const door = makeBox(0.9, 1.7, 0.1, 0x5d4037)
   door.position.set(0, 0.85, HOUSE_SIZE / 2)
+  door.position.z += 0.05
   house.add(door)
+  const knob = makeBox(0.13, 0.13, 0.12, 0xffb52b)
+  knob.position.set(0.28, 0, 0.09)
+  door.add(knob)
 
   // Kolorowa tabliczka nad drzwiami pokazuje, dokad prowadzi domek
   const sign = makeBox(1.1, 0.5, 0.12, signColor)
@@ -50,6 +63,12 @@ export function addHouse(
     const windowBox = makeBox(0.7, 0.8, 0.1, 0x81d4fa)
     windowBox.position.set(wx, 1.6, HOUSE_SIZE / 2)
     house.add(windowBox)
+    const sill = makeBox(0.96, 0.14, 0.27, 0x704739)
+    sill.position.y = -0.44
+    windowBox.add(sill)
+    const cross = makeBox(0.08, 0.81, 0.14, 0xfff0cf)
+    const rail = makeBox(0.7, 0.08, 0.14, 0xfff0cf)
+    windowBox.add(cross, rail)
   }
 
   house.position.set(x, 0, z)

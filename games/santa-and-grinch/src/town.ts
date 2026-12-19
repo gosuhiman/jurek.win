@@ -1,3 +1,4 @@
+import { ice, siding } from './winter.ts'
 import * as T from 'three'
 import { group, part, white, cube, cone, gold } from './scene.ts'
 
@@ -7,8 +8,12 @@ const houses: T.Group[] = [],
   deliveries: { gift: T.Group; start: T.Vector3; house: T.Group; t: number }[] = []
 part(town, 0xc0e5ff, 0, -0.17, 0, 260, 0.3, 260)
 for (let i = -5; i <= 5; i++) {
-  part(town, 0x6799d1, i * 20, 0, 0, 10, 0.04, 210)
-  part(town, 0x6799d1, 0, 0.002, i * 20, 210, 0.04, 10)
+  for (const axis of [0, 1]) {
+    const street = new T.Mesh(cube, ice)
+    street.scale.set(axis ? 210 : 10, 0.04, axis ? 10 : 210)
+    street.position.set(axis ? 0 : i * 20, axis * 0.002, axis ? i * 20 : 0)
+    town.add(street)
+  }
 }
 const batches = new Map<T.BufferGeometry, [T.Matrix4, number][]>()
 function staticPart(
@@ -32,9 +37,22 @@ for (let i = -5; i < 5; i++)
     const sz = i % 2 ? 1 : -1
     const house = group(x + sx * 2.85, 0, z + sz * 2.85)
     town.add(house)
-    part(house, 0xe61737, 0, 1.55, 0, 3.8, 3.1, 3.8, cube, true)
+    part(house, 0xe61737, 0, 1.55, 0, 3.8, 3.1, 3.8, cube, true).material.map = siding
     part(house, 0xff3454, 0, 3.65, 0, 5.9, 2, 5.9, cone, true)
-    part(house, gold, 0, 1.65, 0, 3.84, 0.72, 3.84, cube, true)
+    const hx = house.position.x,
+      hz = house.position.z
+    staticPart(cone, white, hx, 4.12, hz, 4.14, 1.42, 4.14)
+    staticPart(cube, 0x843556, hx + 1, 4.1, hz, 0.56, 1.5, 0.56)
+    staticPart(cube, white, hx + 1, 4.87, hz, 0.74, 0.22, 0.74)
+    staticPart(cube, 0x572539, hx, 0.87, hz + 1.92, 0.94, 1.74, 0.12)
+    staticPart(cube, gold, hx + 0.27, 0.83, hz + 2, 0.13, 0.13, 0.1)
+    for (const side of [-1, 1]) {
+      staticPart(cube, 0x71304b, hx + side * 1.17, 1.71, hz, 0.99, 1.26, 3.83)
+      staticPart(cube, 0xffcb43, hx + side * 1.17, 1.71, hz, 0.8, 1.03, 3.87)
+      staticPart(cube, white, hx + side * 1.17, 1.71, hz, 0.07, 1.06, 3.9)
+      staticPart(cube, white, hx + side * 1.17, 1.71, hz, 0.8, 0.07, 3.9)
+      staticPart(cube, gold, hx, 1.71, hz + side * 0.96, 3.84, 1, 0.75)
+    }
     houses.push(house)
     const h = 3 + Math.random() * 9
     staticPart(

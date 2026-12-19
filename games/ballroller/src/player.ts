@@ -1,3 +1,4 @@
+import { decorateBall } from './finishes.ts'
 import * as THREE from 'three'
 import { type Tile } from './types.ts'
 import { RADIUS, TILE } from './materials.ts'
@@ -9,6 +10,7 @@ const ball = new THREE.Mesh(
   new THREE.SphereGeometry(RADIUS, 32, 32),
   new THREE.MeshStandardMaterial({ color: 0x2277ff }), // niebieska kulka
 )
+decorateBall(ball)
 ball.castShadow = true
 scene.add(ball)
 

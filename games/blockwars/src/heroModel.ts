@@ -49,6 +49,25 @@ const legL = makeLimb(0.25, 0.7, 0.25, PANTS, -0.15, 0.7)
 const legR = makeLimb(0.25, 0.7, 0.25, PANTS, 0.15, 0.7)
 player.add(armL, armR, legL, legR)
 
+const pack = makeBox(0.48, 0.49, 0.21, 0x854124)
+pack.position.set(0, 1.06, -0.24)
+player.add(pack)
+const flap = makeBox(0.52, 0.17, 0.24, 0xdc8133)
+flap.position.y = 0.15
+pack.add(flap)
+const clasp = makeBox(0.09, 0.12, 0.04, 0xffdb44)
+clasp.position.set(0, 0.045, -0.13)
+pack.add(clasp)
+for (const limb of [legL, legR]) {
+  const boot = makeBox(0.27, 0.2, 0.34, 0x382850)
+  boot.position.set(0, -0.59, 0.04)
+  limb.add(boot)
+}
+for (const arm of [armL, armR]) {
+  const sleeve = makeBox(0.23, 0.27, 0.25, SHIRT)
+  sleeve.position.y = -0.12
+  arm.add(sleeve)
+}
 scene.add(player)
 
 // Miecz w prawej rece (widac go dopiero po otwarciu skrzyni)

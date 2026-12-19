@@ -1,10 +1,13 @@
-import type * as T from 'three'
+import * as T from 'three'
 import { group, gold, part, red, sphere, white, cone } from './scene.ts'
 import { drive } from './navigation.ts'
 
 const sleigh = group(0, 0, 0)
 for (const s of [-1, 1]) {
   part(sleigh, gold, s * 0.76, 0.2, 0, 0.14, 0.15, 2.75)
+  const curl = new T.TorusGeometry(0.35, 0.075, 8, 18, Math.PI)
+  part(sleigh, gold, s * 0.76, 0.55, -1.37, 1, 1, 1, curl).rotation.set(Math.PI / 2, Math.PI / 2, 0, 'YXZ')
+  for (const z of [-0.8, 0, 0.8]) part(sleigh, gold, s * 0.925, 0.67, z, 0.09, 0.16, 0.16, sphere)
   part(sleigh, red, s * 0.84, 0.65, 0, 0.16, 0.68, 2.3)
   part(sleigh, gold, s * 0.84, 1, 0, 0.18, 0.09, 2.35)
 }
@@ -20,6 +23,19 @@ for (let i = -1; i <= 1; i++) {
     y = i ? 0.98 : 1.13
   part(sleigh, [0x09bf93, gold, 0x9742dd][i + 1], x, y, 0.67, 0.5, 2 * y - 1.4, 0.65)
   part(sleigh, white, x, y, 0.67, 0.09, 2 * y - 1.38, 0.68)
+  for (const side of [-1, 1]) {
+    part(
+      sleigh,
+      white,
+      x + side * 0.098,
+      2 * y - 0.62,
+      0.67,
+      1,
+      1,
+      1,
+      new T.TorusGeometry(0.086, 0.024, 6, 12),
+    ).rotation.z = side * 0.38
+  }
   part(sleigh, white, x, 2 * y - 0.69, 0.67, 0.52, 0.04, 0.11)
 }
 drive(0)

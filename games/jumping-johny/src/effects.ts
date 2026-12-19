@@ -1,3 +1,4 @@
+import { gold } from './woodland.ts'
 import * as T from 'three'
 
 const tau = 2 * Math.PI
@@ -13,6 +14,7 @@ for (let i = 0; i < 8; i++) {
 }
 outline.closePath()
 const glint = new T.ShapeGeometry(outline)
+const polish = gold()
 const paints = new Map<number, T.MeshBasicMaterial>()
 function piece(geometry: T.BufferGeometry, color: number) {
   if (!paints.has(color)) paints.set(color, new T.MeshBasicMaterial({ color, side: T.DoubleSide }))
@@ -86,7 +88,13 @@ export function makeEffects(scene: T.Scene, camera: T.Camera, hero: T.Object3D) 
     const collector = hero.position.clone()
     for (let i = 0; i < 5; i++) {
       const token = piece(coin, 0xffa309)
-      const face = piece(coin, 0xffe65e)
+      const face = new T.Mesh(coin, polish)
+      for (const side of [-1, 1]) {
+        const stamp = piece(glint, 0xfff7a7)
+        stamp.scale.setScalar(0.105)
+        stamp.position.z = side * 0.033
+        token.add(stamp)
+      }
       face.scale.set(0.79, 0.79, 1.1)
       token.add(face)
       const angle = (i * tau) / 5

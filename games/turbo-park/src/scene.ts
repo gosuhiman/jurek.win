@@ -51,5 +51,19 @@ const dark = 0x17122d,
   yellow = 0xffb400
 const disc = part(scene, 0xffed94, 0, 20, -170, 24, 24, 1, true, new T.CircleGeometry(1, 64))
 disc.material.fog = false
+disc.material.onBeforeCompile = (shader) => {
+  shader.vertexShader =
+    'varying float height;\n' +
+    shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nheight=uv.y;')
+  shader.fragmentShader =
+    'varying float height;\n' +
+    shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      `
+ if(height<.46&&fract(height*15.)<(.46-height)*1.1)discard;
+ diffuseColor.rgb=mix(vec3(1.,.11,.15),vec3(1.,.94,.37),smoothstep(.04,.77,height));
+ `,
+    )
+}
 part(scene, 0x762850, 0, -0.6, -55, 400, 1, 200)
 export { scene, part, yellow, dark, cyan, wheel, $, camera, sun, cube, renderer }
