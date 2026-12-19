@@ -8,6 +8,9 @@
     "strict": true,
     "erasableSyntaxOnly": true,
     "skipLibCheck": true,
+    "paths": {
+      "three": ["./node_modules/@types/three/index.d.ts"]
+    },
     "types": [
       "vite/client",
       "node"

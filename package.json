@@ -1,6 +1,7 @@
 {
   "name": "jurek-win",
   "private": true,
+  "type": "module",
   "scripts": {
     "new-game": "node scripts/new-game.mjs",
     "setup": "npm ci --ignore-scripts && node scripts/games.mjs ci --ignore-scripts",

@@ -24,6 +24,12 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: npm run setup
+      - name: Check the new game template
+        working-directory: scripts/starter
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm run build
       - run: npm run lint
       - run: npm test
       - run: npm run models && git diff --exit-code -- src/art

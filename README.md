@@ -12,6 +12,11 @@ codex
 
 Wybierz nazwę z małych liter bez polskich znaków, cyfr i myślników. Zacznij od litery. Polecenie tworzy grę w łapanie gwiazdki, instrukcje dla Codex i instaluje Vite, Three.js, TypeScript i Oxlint. W folderze gry uruchom `npm run dev`. Po pobraniu istniejącej gry z Git najpierw wykonaj `npm ci`.
 
+Szablon zawiera działającą scenę 3D z liskiem, teksturami, zorzą polarną,
+cząsteczkami i przejściami między ekranami. Wystarczy opisać fabułę i zasady.
+Instrukcje w `AGENTS.md` zlecają Codexowi dobór oprawy i sprawdzenie jej
+w przeglądarce. Przy zmianie gry dostosuj też testy zasad i sceny w `tests/`.
+
 Nowa gra pozostaje poza katalogiem. Repozytorium jest publiczne, więc po wysłaniu zmian do GitHub kod będzie widoczny dla wszystkich.
 
 ## Sprawdzenie katalogu

@@ -1,18 +1,25 @@
 <!doctype html>
 <html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Złap gwiazdkę!</title>
-  <style>
-    body { margin: 0; background: #16143a; color: white; text-align: center; font: bold 1.4rem system-ui }
-    #star { position: fixed; border: 0; background: none; color: #ffda56; font-size: 4rem;
-      left: 50%; top: 50%; transform: translate(-50%, -50%); cursor: pointer; touch-action: manipulation }
-  </style>
-</head>
-<body>
-  <p>Złap gwiazdkę! <output>0</output></p>
-  <button id="star" aria-label="Gwiazdka">★</button>
-  <script type="module" src="./src/main.ts"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Złap gwiazdkę!</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main>
+      <canvas aria-hidden="true"></canvas>
+      <header>
+        <h1>Złap gwiazdkę!</h1>
+        <output aria-label="Zebrane gwiazdki"></output>
+      </header>
+      <button id="star" aria-label="Złap gwiazdkę"></button>
+      <section hidden>
+        <h2>Brawo!</h2>
+        <p>Lisek ma wszystkie gwiazdki!</p>
+        <button id="again">Jeszcze raz</button>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
 </html>

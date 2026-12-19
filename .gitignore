@@ -1,6 +1,7 @@
 _site/
 node_modules/
 /games/*/dist/
+/scripts/starter/dist/
 .vite/
 .cache/
 .env*

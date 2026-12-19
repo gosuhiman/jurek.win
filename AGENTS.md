@@ -48,19 +48,25 @@ This repository contains the catalogue in `site/` and independent browser games 
    the example with the chosen name. The command creates the folder, installs
    Vite, Three.js, TypeScript and Oxlint and writes a lockfile. Never overwrite an existing game.
 3. Continue in `games/kosmiczny-kot/` and read its generated `AGENTS.md`.
-   Replace the star demo with the first playable part of the idea. If the
+   Use the 3D starter as a working example. Make the first playable part of the
+   idea with finished art, controls and feedback. If the
    parent wants a fresh Codex session, open that folder and run `codex` there.
 4. Run and check the game locally. Leave `games.json`, cover art, workflows
    and Git remotes alone when creating a game.
 
 ## Visual defaults for every new game
 
-Apply these from the first playable version onward without asking the designer
-to choose technical details. Use Three.js, detailed low-poly 3D models, properly
-mapped textures, shader effects and smooth fades between screens. Follow the
-visual checklist in `scripts/starter/AGENTS.md`, copied into each new game.
-If the designer explicitly asks for a different look or technique, change only
-the defaults that conflict with that request. Safety and publishing rules still apply.
+The designer can give just a story and rules. Take responsibility for the
+camera, models, materials, animation, lighting, scenery, effects and screen
+transitions without asking him for art direction or technical choices. Make
+each playable change small enough to finish its visuals in the same pass.
+A request for a new enemy, level or move includes its artwork and feedback.
+
+Use the visual checklist and browser review in `scripts/starter/AGENTS.md`,
+copied into each new game. These apply even when starting fresh or replacing
+the example. Keep the rendering checks meaningful as the game changes.
+Honor an explicit style choice from the designer and keep the defaults that
+fit. Safety and publishing rules still apply.
 
 ## Build and playtest
 
