@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa kopalni • Mineral Shooter</title>
+<style>
+  body{max-width:740px;margin:2em auto;padding:0 12px;color:#221940;font:16px Arial,sans-serif}
+  h1{margin:.2em 0;font-weight:900} small{color:#673bc2;letter-spacing:2px;font-weight:bold}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:.49em .35em;text-align:right;border-bottom:1px solid #dcd7ea}
+  th{background:#33235a;color:white} :is(th,td):nth-child(2){text-align:left;font-weight:bold}
+  td:first-child{color:#735da3;text-align:center} tr:nth-child(even){background:#f5f4fc}
+  i{display:inline-block;width:.8em;height:.8em;transform:rotate(45deg);margin-right:.75em;border-radius:2px;box-shadow:inset 3px 3px #ffffff45}
+  tbody tr:nth-child(n+219){background:#fff0bf;font-weight:bold}
+  tbody tr:last-child{background:#d7f7ff}
+  button{float:right;padding:.7em 1em;color:white;background:#522fa8;border:none;border-radius:1em;cursor:pointer}
+  @page{size:A4;margin:13mm}
+  @media print{body{margin:0;font-size:11pt;print-color-adjust:exact}button{display:none}th{color:#26144b;background:#eeeaff}}
+  @media(max-width:500px){body{font-size:13px}th,td{padding:.6em .2em}}
+</style>
+<body>
+<button onclick="window.print()">Drukuj</button>
+<small>MINERAL SHOOTER</small>
+<h1>Mapa kopalni</h1>
+<p>Startujecie na powierzchni. Czytajcie w dół ↓ aż do diamentu.</p>
+<table>
+<thead><tr><th>Poziom</th><th>Surowiec</th><th>Sprzedaż 1 bloku</th><th>Zjazd na ten poziom</th></tr></thead>
+<tbody></tbody>
+<script type="module">
+  import { levels } from './src/levels.js';
+  const list = document.querySelector('tbody');
+  levels.forEach(({name, price, ore}, index) => {
+    const row = list.insertRow();
+    const format = value => value.toLocaleString('pl-PL') + ' zł';
+    row.insertCell().textContent = index + 1;
+    const label = row.insertCell();
+    const icon = document.createElement('i');
+    icon.style.background = '#' + ore.toString(16).padStart(6, '0');
+    label.append(icon, name);
+    row.insertCell().textContent = format(price);
+    row.insertCell().textContent = index ? format(levels[index - 1].toll) : 'Start';
+  });
+</script>
+</table>
+<p>Na każdym poziomie oprócz ostatniego po 12 sekundach jazdy pojawia się domek. Tam zapłacicie za kolejny zjazd.</p>
+</body>
+</html>

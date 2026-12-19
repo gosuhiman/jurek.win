@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planet Eater • Gra Jurka</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 75% 22%,#25205c,transparent 58%),radial-gradient(ellipse at 10% 85%,#103654,transparent 58%),#070922;color:white;font:700 16px system-ui;text-align:center;user-select:none}
+canvas{display:block;touch-action:none;cursor:crosshair}
+header,footer,#flash{position:fixed;left:50%;transform:translateX(-50%);pointer-events:none}
+header{top:14px;width:min(94%,440px);padding:12px 20px;background:#090e29ec;border:1px solid #6766a780;border-radius:22px;box-shadow:0 6px 30px #04061b66}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:20px}
+#score{color:#ffdc73}
+progress{display:block;width:100%;height:10px;border:none;border-radius:8px;overflow:hidden;background:#323555;margin:9px auto;color:#55ffcc}
+progress::-webkit-progress-bar{background:#323555}
+progress::-webkit-progress-value{background:#55ffcc}
+progress::-moz-progress-bar{background:#55ffcc}
+#goal{color:#92ffe0;font-size:14px}
+footer{bottom:58px;width:max-content;max-width:95%;font-size:14px;padding:9px 16px;border-radius:20px;background:#090e29da}
+#flash{top:29%;font-size:clamp(20px,4vw,36px);text-shadow:0 2px 6px black;color:#ffe277;width:100%}
+#win{position:fixed;bottom:8%;width:100%;text-shadow:0 3px 8px black}
+#you{position:fixed;bottom:calc(50% + min(6vw,5vh) + 10px);left:50%;transform:translateX(-50%);background:#ffdc48;color:#15132c;border-radius:10px;padding:2px 9px;font-size:14px;font-weight:900;pointer-events:none;filter:drop-shadow(0 2px 3px #090921)}
+#you::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#ffdc48}
+button{border:none;border-radius:40px;padding:13px 30px;color:#0c1a34;background:#65ffd7;font:inherit;cursor:pointer}
+</style>
+<body>
+<header><div class="row"><div id="stage"></div><div id="score"></div></div>
+<progress max="10" value="0"></progress><div id="goal"></div></header>
+<div id="flash"></div>
+<div id="you">TY</div>
+<footer>Przytrzymaj mysz lub palec, żeby lecieć. Działają też strzałki i WASD.</footer>
+<div id="win" hidden><h1>Jesteś galaktyką! 🎉</h1><button>Zagraj jeszcze raz</button></div>
+<script src="vendor/build/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

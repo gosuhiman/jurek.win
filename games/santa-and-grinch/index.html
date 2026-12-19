@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa and Grinch</title>
+<style>
+body{margin:0;background:linear-gradient(#121343,#6275c2 48%,#bdedff);color:white;font:bold 20px system-ui;text-align:center;overflow:hidden;touch-action:none;user-select:none}
+aside,main,footer{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:96%}
+aside{top:12px;background:#102552da;padding:8px 20px;border-radius:25px}
+b{color:#ff6082;letter-spacing:4px}
+main{top:12%;text-shadow:0 3px 4px #102553;font-size:clamp(22px,4vw,48px);font-weight:1000}
+main.alert{background:#ce1545;padding:10px 18px;font-size:clamp(18px,3vw,34px);border-radius:16px}
+footer{bottom:58px;display:flex;gap:14px;align-items:center}
+button,span{border-radius:18px;padding:12px 20px;color:white;background:#102552e6;font:bold 18px system-ui;border:none}
+button{background:#c91b42;box-shadow:0 4px #780e34;cursor:pointer}
+canvas{display:block}
+@media(max-width:680px){footer{gap:6px;flex-wrap:wrap;justify-content:center}button,span{padding:9px;font-size:15px}aside{left:8px;transform:none;font-size:14px;padding:8px}}
+</style>
+<body>
+<aside><b>♥♥♥</b>　<output>0 / 10</output> ❄　🎁 <strong>0 pkt</strong></aside>
+<main>🎄 Santa and Grinch</main>
+<footer><button id="left">← A</button><button id="jump">Skok • spacja</button><button id="right">D →</button><span>Klikaj czerwone domki!</span></footer>
+<script src="vendor/build/three.min.js"></script>
+<script src="gra.js"></script>
+</body>
+</html>

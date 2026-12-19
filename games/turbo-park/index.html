@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo Park</title>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:linear-gradient(#391874,#e25482 28%,#ffb15e 47%,#743268);color:white;font:bold 18px system-ui;user-select:none;touch-action:none;text-align:center}
+canvas{display:block}
+header,footer,main{position:fixed;left:50%;transform:translateX(-50%);width:min(94%,660px)}
+header{top:3%;background:#160f36ec;border-radius:20px;padding:12px 18px}
+div,footer{display:flex;align-items:center;justify-content:space-between}
+b{color:#ff7491} strong{color:#7dfafa}
+progress{display:block;width:100%;height:9px;accent-color:#ffc254;margin-top:8px}
+main{top:max(22%,calc(15% + 50px));font-size:clamp(20px,3vw,34px);text-shadow:0 3px 6px #260b43}
+h1{font:italic 1000 clamp(32px,8vw,90px) Arial;letter-spacing:-.07em;margin:0;color:#ffef77;text-shadow:0 5px #ff543f,0 10px #751a62}
+footer{bottom:58px;gap:8px}
+button{color:white;background:#211641ed;border:2px solid #977ad6;border-radius:16px;padding:14px 0;font:bold clamp(14px,2vw,20px) system-ui;width:22%;cursor:pointer;touch-action:none}
+#boost{width:53%;color:#7dfafa;border-color:currentColor}
+button:active{background:#8348b2}
+@media(max-width:520px){header{font-size:14px}}
+#garage{position:fixed;left:50%;bottom:max(36%,185px);transform:translateX(-50%);width:auto;padding:5px 12px;font-size:14px;border:1px solid #fff9}
+dialog{background:#211641;color:white;border:2px solid #7dfafa;border-radius:20px;width:min(440px,93%);padding:20px}
+dialog::backdrop{background:#110923bb}
+dialog div{padding:9px 0;border-bottom:1px solid #ffffff36;font-size:16px}
+dialog button{width:90%;margin-top:16px}
+</style>
+<style>
+#play{position:fixed;top:15%;left:2%;width:auto;padding:10px 14px;font-size:16px;border-color:#ffc254;color:#ffef77}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#choices button{width:100%;margin:0;padding:13px 4px;font-size:16px}
+#choices small{display:block;color:white}
+#choices button:hover,#choices button:focus{background:#47326f}
+#picker{border-color:#ffef77}
+#picker h2{margin:4px}
+@media(max-height:600px){
+  header{top:4px;width:55%;font-size:12px;padding:5px}
+  #play,#change{top:55px!important;font-size:12px!important;padding:5px!important}
+  #garage{bottom:42%;font-size:12px}
+  main{top:58px;width:52%;font-size:14px}
+  h1{font-size:32px}
+  footer{bottom:8px;width:60%}
+  button{font-size:12px;padding:8px 0}
+  #pedals{bottom:56px!important}
+}
+@media(max-height:600px) and (max-width:780px){
+  footer{left:2%;transform:none;width:65%}
+}
+</style>
+<body>
+<header><div><b>♥ ♥ ♥</b><output>0 / 1500 m</output><strong>0 km/h</strong></div><progress max="1500" value="0"></progress></header>
+<main><h1>TURBO PARK</h1>Naciśnij A lub D, żeby ruszyć!</main>
+<button id="garage">T • Garaż</button>
+<button id="play">M • Jedź na plac</button>
+<button id="change" hidden style="position:fixed;right:2%;top:15%;width:auto;padding:10px;font-size:16px">E • Zmień auto</button>
+<div id="pedals" hidden style="position:fixed;bottom:calc(118px + 1vh);width:100%;padding:0 4%"><button id="reverse">S • Cofaj</button><button id="repair">R • Napraw</button><button id="gas">W • Gaz</button></div>
+<dialog><h2>Twój garaż</h2><section></section><button>Wróć • G</button></dialog>
+<dialog id="picker"><h2>Wybierz auto na plac</h2><p>Kliknij auto lub naciśnij cyfrę od 1 do 6.</p><div id="choices"></div><button id="cancel">Wróć • Esc</button></dialog>
+<footer><button id="left">◀ A</button><button id="boost">Spacja • Turbo gotowe</button><button id="right">D ▶</button></footer>
+<script src="vendor/build/three.min.js"></script>
+<script src="cannon/dist/cannon-es.cjs.js"></script>
+<script src="race.js?v=3"></script>
+</body>
+</html>

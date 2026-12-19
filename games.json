@@ -1,5 +1,53 @@
 [
   {
+    "slug": "santa-and-grinch",
+    "name": "Santa and Grinch",
+    "description": "Rozwoź prezenty i przeskakuj nad laserami!",
+    "controls": [
+      ["A i D lub strzałki", "Skręć na skrzyżowaniu"],
+      ["Kliknij czerwony domek", "Dostarcz prezent"],
+      ["Spacja", "Przeskocz nad przeszkodą lub zagraj ponownie"]
+    ],
+    "files": ["index.html", "gra.js", "vendor"]
+  },
+  {
+    "slug": "turbo-park",
+    "name": "Turbo Park",
+    "description": "Odblokuj sześć aut i szalej na rampach!",
+    "controls": [
+      ["A i D lub strzałki", "Ruszaj i zmieniaj pas"],
+      ["Spacja", "Włącz turbo na torze lub skocz na placu"],
+      ["G", "Otwórz garaż"],
+      ["M / T", "Jedź na plac lub wróć na tor"],
+      ["WASD", "Prowadź auto na placu"],
+      ["E / R", "Zmień lub napraw auto na placu"]
+    ],
+    "files": ["index.html", "race.js", "vendor", "cannon"]
+  },
+  {
+    "slug": "planet-eater",
+    "name": "Planet Eater",
+    "description": "Zacznij jako meteoryt i urośnij do rozmiarów galaktyki!",
+    "controls": [
+      ["WASD lub strzałki", "Steruj lotem"],
+      ["Mysz lub palec", "Przytrzymaj, żeby lecieć w wybraną stronę"],
+      ["Zielona obwódka", "Połknij obiekt, żeby urosnąć"],
+      ["Czerwona obwódka", "Uciekaj, bo cię połknie!"]
+    ],
+    "files": ["index.html", "game.js", "vendor"]
+  },
+  {
+    "slug": "mineral-shooter",
+    "name": "Mineral Shooter",
+    "description": "Wydobywaj minerały i broń wagonika przed zombie!",
+    "controls": [
+      ["Kliknij skałę", "Rzuć kilofem"],
+      ["Kliknij zombie", "Wystrzel strzałę"],
+      ["Stoisko", "Kup ulepszenia"]
+    ],
+    "vite": true
+  },
+  {
     "slug": "blockwars",
     "name": "Blockwars",
     "description": "Odkrywaj krainy i pokonaj potwory!",
