@@ -1,0 +1,23 @@
+{
+  "name": "jumping-johny",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "models": "node --experimental-strip-types scripts/models.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  }
+}
