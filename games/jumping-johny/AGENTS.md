@@ -17,7 +17,7 @@ Follow `../ballroller/` as a starting point. Use Vite, JavaScript modules in `sr
 
 ## Development and Playtesting
 
-Install only project-local npm packages. No global installs or other third-party tools. Set up Vite and commit the lockfile.
+Follow the installation rules in `../../AGENTS.md`. Project-local npm packages are allowed. Any other tool installation requires explicit parental approval. Keep the lockfile current.
 
 - `npm ci` installs locked dependencies.
 - `npm run dev` starts the local preview. Reuse an existing server.
