@@ -1,3 +1,4 @@
+import { sparks } from '../../../graphics/particles.ts'
 import * as T from 'three'
 import { courseIds, courses as courseSpecs, mapCourses, type CourseId, type LevelId } from './levels.ts'
 import type { Surface } from './platforms.ts'
@@ -30,6 +31,10 @@ export function makeCourses(scene: T.Scene) {
 
   const lava = box(volcano, 0xff4810, 0, -6.5, -25, 160, 1, 160)
   const lavaMap = liquid(lava, 24, 'magma')
+  const ash = sparks(T, 'lava', 720)
+  ash.scale.set(34, 8, 105)
+  ash.position.set(0, -5.95, -42)
+  volcano.add(ash)
   const embers: ReturnType<typeof oval>[] = []
   for (let i = 0; i < 225; i++) {
     const x = Math.random() * 44 - 22

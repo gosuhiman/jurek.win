@@ -1,3 +1,5 @@
+import { sparks } from '../../../graphics/particles.ts'
+import { flowTexture, lavaGLSL } from '../../../graphics/magma.ts'
 import { crystal } from './gems.ts'
 import * as THREE from 'three'
 import { mine, box } from './mine.ts'
@@ -84,7 +86,7 @@ const forest = Array.from({ length: 18 }, (_, i) => {
 const backWall = new THREE.Mesh(
   new THREE.PlaneGeometry(1, 120),
   new THREE.ShaderMaterial({
-    uniforms: { seconds: { value: 0 }, depthLevel: { value: 0 } },
+    uniforms: { convection: { value: flowTexture(THREE) }, seconds: { value: 0 }, depthLevel: { value: 0 } },
     vertexShader: `
     varying vec2 world;
     void main() {
@@ -93,7 +95,8 @@ const backWall = new THREE.Mesh(
     }`,
     fragmentShader: `
     varying vec2 world;
-    uniform float seconds, depthLevel;
+    uniform float depthLevel;
+    ${lavaGLSL}
     float hash(vec2 p) {
       return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
     }
@@ -123,10 +126,7 @@ const backWall = new THREE.Mesh(
       float dist = length((fract(sparks)-vec2(.2+.6*seed,.5))*vec2(1.,.55));
       color += vec3(1.,.4,.04)*(1.-smoothstep(.012,.065,dist))*step(.59,seed)*heat*2.;
       if (lava && y < pool) {
-        vec2 flow = vec2(x*.1-t*.58,y*.85);
-        float crust = noise(flow + noise(flow*1.8+t*.3));
-        color = mix(vec3(1.,.49,.018),vec3(.62,.022,.002),smoothstep(.18,.58,crust));
-        color = mix(color,vec3(.11,.005,.008),smoothstep(.61,.74,crust));
+        color=magma(vec2(x*.065,y*.23));
         color += vec3(1.,.59,.05)*(1.-smoothstep(0.,.65,pool-y));
       }
       gl_FragColor = vec4(color,1.);
@@ -136,6 +136,10 @@ const backWall = new THREE.Mesh(
 )
 backWall.position.z = -50
 mine.add(backWall)
+const cinders = sparks(THREE, 'lava', 240)
+cinders.position.set(0, -10, -45)
+cinders.scale.set(200, 24, 1)
+mine.add(cinders)
 const peaks = Array.from({ length: 9 }, (_, i) => {
   const peak = new THREE.Group()
   mine.add(peak)
@@ -166,4 +170,4 @@ roof.scale.z = 0.55
 roof.position.z = -4
 house.rotation.y = -0.32
 house.add(roof)
-export { blocks, forest, peaks, backWall, columns, ground, house }
+export { cinders, blocks, forest, peaks, backWall, columns, ground, house }

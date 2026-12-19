@@ -7,11 +7,12 @@
     "test": "node scripts/games.mjs test",
     "build": "node build.mjs",
     "preview": "node preview.mjs",
-    "lint": "oxlint --deny-warnings scripts site/catalog.js build.mjs preview.mjs && node scripts/games.mjs run lint",
+    "lint": "oxlint --deny-warnings graphics scripts site/catalog.js build.mjs preview.mjs && node scripts/games.mjs run lint",
     "typecheck": "node scripts/games.mjs run typecheck",
-    "format": "prettier --write \"games/*/src/**/*.ts\" \"games/*/tests/*.ts\" \"scripts/**/*.{ts,mjs}\""
+    "format": "prettier --write graphics \"games/*/src/**/*.ts\" \"games/*/tests/*.ts\" \"scripts/**/*.{ts,mjs}\""
   },
   "devDependencies": {
+    "@types/three": "0.187.0",
     "oxlint": "1.98.0",
     "prettier": "3.10.3"
   }

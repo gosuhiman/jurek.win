@@ -1,3 +1,4 @@
+import { surfaces } from '../../../graphics/surfaces.ts'
 import { frostTime } from './winter.ts'
 import * as T from 'three'
 import { camera, scene, renderer } from './scene.ts'
@@ -8,6 +9,18 @@ import { round } from './round.ts'
 import { fly } from './delivery.ts'
 import { update } from './chase.ts'
 import './input.ts'
+const textureScene = surfaces(T, {
+  base: 'cloth',
+  palette: {
+    snow: [0xfffaff, 0xc0e5ff],
+    steel: [0xffbf22],
+    skin: [0xffba91],
+    scale: [0x21b764, 0x4ee464],
+    oak: [0x8c421d, 0x542711],
+    ice: [0x6799d1],
+    energy: [0xff1649],
+  },
+})
 
 const clock = new T.Timer()
 renderer.setAnimationLoop((ms) => {
@@ -29,5 +42,6 @@ renderer.setAnimationLoop((ms) => {
     if (flakes[i] < 0) flakes[i] += 22
   }
   snowGeo.attributes.position.needsUpdate = true
+  textureScene(scene)
   renderer.render(scene, camera)
 })

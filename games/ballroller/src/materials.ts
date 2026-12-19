@@ -1,3 +1,4 @@
+import { molten } from '../../../graphics/magma.ts'
 import { paving } from './finishes.ts'
 import * as THREE from 'three'
 import { GHOSTS_NEEDED } from './levels.ts'
@@ -24,6 +25,7 @@ const lavaMaterial = new THREE.MeshStandardMaterial({
   emissive: 0xff2200,
   emissiveIntensity: 1,
 })
+molten(THREE, lavaMaterial)
 const beamMaterial = new THREE.MeshBasicMaterial({ color: 0xff2222 })
 const bumpyMaterial = new THREE.MeshStandardMaterial({ vertexColors: true })
 const roadGeometry = new THREE.PlaneGeometry(TILE, TILE)
@@ -49,7 +51,8 @@ const hunterMaterial = new THREE.MeshStandardMaterial({
   emissive: 0xff0044,
   emissiveIntensity: 0.6,
 })
-const eyeMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 })
+ghostMaterial.name = hunterMaterial.name = 'Spectre'
+const eyeMaterial = new THREE.MeshBasicMaterial({ color: 0x231439 })
 const ghostHeadGeometry = new THREE.SphereGeometry(0.4, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2)
 const ghostSkirtGeometry = new THREE.CylinderGeometry(0.4, 0.45, 0.4, 16, 1, true)
 const eyeGeometry = new THREE.SphereGeometry(0.07, 8, 8)

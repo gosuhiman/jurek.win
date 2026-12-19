@@ -1,3 +1,5 @@
+import { laser } from '../../../graphics/laser.ts'
+import { sparks } from '../../../graphics/particles.ts'
 import type { StageContext } from './context.ts'
 type Home = { x: number; d: number; y: number; standing: Surface }
 import * as T from 'three'
@@ -61,14 +63,23 @@ export function makeAdventure(
       box(mark, 0xfffce0, 3, -4.88, 0, 0.44, 0.12, 3.2).rotation.y = side * 0.785
     }
   }
+  function acidJet() {
+    const jet = oval(world, 0x00ff36, 0, 0, 0, 1, 4, 1)
+    jet.material.emissive.set(0x00ff36)
+    const spray = sparks(T, 'acid', 84)
+    spray.scale.set(3, 1.8, 3)
+    jet.add(spray)
+    return jet
+  }
   const attacks = sea
     ? []
     : [5, 10].map((period, i) => {
         const color = i ? 0xff2054 : 0x00ff36
         const ring = shape(world, new T.TorusGeometry(1.05, 0.1, 8, 36), color, 0, 0, 0)
         ring.rotation.x = Math.PI / 2
-        const burst = oval(world, color, 0, 0, 0, i ? 0.35 : 1, i ? 14 : 4, i ? 0.35 : 1)
-        for (const part of [ring, burst]) part.material.emissive.set(color)
+        ring.material.emissive.set(color)
+        const burst = i ? laser(T, 28, 0.35) : acidJet()
+        world.add(burst)
         return { period, ring, burst, next: period, laser: i === 1 }
       })
   let mode: '' | 'room' | 'boat' | 'island' = '',

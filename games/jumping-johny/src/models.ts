@@ -1,3 +1,4 @@
+import { molten } from '../../../graphics/magma.ts'
 import { named } from './modelParts.ts'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -162,6 +163,7 @@ export function liquid(part: ArtMesh, tiles: number, kind: 'sea' | 'acid' | 'mag
     part.material.emissive.set(0xff8a30)
     part.material.emissiveMap = map
     part.material.emissiveIntensity = 0.58
+    molten(T, part.material)
   }
   return map
 }

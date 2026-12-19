@@ -5,10 +5,19 @@ import { sun, part, cube, cyan } from './scene.ts'
 const park = new T.Scene()
 park.fog = new T.Fog(0xff9575, 95, 250)
 park.add(sun.clone(), new T.HemisphereLight(0xfffaff, 0xd398ff, 1.8))
-part(park, 0x423958, 0, -0.5, 0, 480, 1, 480)
-const grid = new T.GridHelper(480, 48, 0xc0adff, 0x786ba3)
-grid.position.y = 0.01
-park.add(grid)
+const lot = part(park, 0x423958, 0, -0.5, 0, 480, 1, 480)
+lot.material.onBeforeCompile = (shader) => {
+  shader.fragmentShader = shader.fragmentShader.replace(
+    '#include <map_fragment>',
+    `
+ #include <map_fragment>
+ vec2 coords=vMapUv*1.5;
+ vec2 grid=abs(fract(coords+.5)-.5)/max(fwidth(coords),vec2(.004));
+ float paint=1.-smoothstep(.0,1.15,min(grid.x,grid.y));
+ diffuseColor.rgb+=vec3(.17,.13,.33)*paint;
+ `,
+  )
+}
 for (const side of [-1, 1]) {
   part(park, 0xef3256, side * 240, 1, 0, 1, 2, 480)
   part(park, 0xef3256, 0, 1, side * 240, 480, 2, 1)
@@ -27,6 +36,7 @@ function tower(cx: number, cz: number, kind: number) {
       const x = cx + (n - 1 + row * 0.5) * 2.5
       const y = 1.25 + row * (kind === 2 ? 2.16 : 2.5)
       const m = part(park, palette[(row + n + kind) % 4], x, y, cz, 2.48, 2.48, 2.48, false, geo)
+      m.material.name = ['Crate', 'Drum', 'Ball'][kind]
       pieces.push({ m, start: m.position.clone(), body: null })
     }
   }

@@ -16,11 +16,14 @@ remaining defaults. For example, a side view can still use 3D models.
 2. Build detailed low-poly 3D meshes for characters, props and environments.
    Give them recognizable silhouettes, shaped edges and distinctive details
    that read at gameplay distance, such as wheel rims or a stitched backpack.
-3. Texture the models with local or procedurally generated textures. Match the
+3. Texture every visible part, including small details, scenery and objects
+   spawned during play. Use local maps or procedural shader textures. Match the
    material to the surface, keep texture scale consistent and check the mapping
    for stretching, visible seams and blurry details.
-4. Use shaders for visual effects that fit the game, such as shimmering water,
-   a glowing pickup or a speed trail. Keep hazards and controls easy to see.
+4. Use shaders and particles for effects such as flowing lava with embers,
+   glowing laser beams with sparks and speed trails. Keep hazards and controls
+   easy to see. Hide effects when the hazard switches off. Check the browser
+   console while the effect is visible to catch shader compilation errors.
 5. Fade smoothly between menus, gameplay, levels and results. Fade out, switch
    when the next scene is ready and fade back in. Keep transitions brief,
    prevent accidental clicks through the fade and respect reduced motion.

@@ -14,6 +14,7 @@ const quartz = new T.LatheGeometry(
 const clock = { value: 0 }
 export function crystal() {
   const material = new T.MeshPhongMaterial({ flatShading: true, shininess: 30, specular: 0xffe6cc })
+  material.name = 'Crystal'
   material.onBeforeCompile = (shader) => {
     shader.uniforms.gemTime = clock
     shader.vertexShader =

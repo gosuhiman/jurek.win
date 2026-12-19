@@ -1,3 +1,4 @@
+import { seconds } from '../../../graphics/particles.ts'
 import * as T from 'three'
 function relief(x: number, y: number, z: number) {
   let value = 0
@@ -14,7 +15,8 @@ export function planet(type: number, color: number) {
     fire = new T.Color(0xff4816)
   const gas = [3, 5, 6, 7, 8].includes(type)
   const pixels = new Uint8Array(width * height * 4)
-  const base = new T.Color(color)
+  const base = new T.Color(color),
+    violet = new T.Color(0x482269)
   const paint = new T.Color()
   for (let row = 0; row < height; row++) {
     const lat = Math.PI * ((row + 0.5) / height - 0.5)
@@ -35,7 +37,8 @@ export function planet(type: number, color: number) {
         paint.lerp(cream, 0.24 + 0.19 * bands).multiplyScalar(0.92 + 0.19 * bands)
         if (type === 8 && (x - 0.3) ** 2 + 5 * (y + 0.23) ** 2 < 0.062 && z > 0) paint.set(0xcf5534)
       } else if (type === 10) paint.lerp(fire, 0.5 + 0.45 * Math.sin(n * 5))
-      else if (type !== 9) paint.multiplyScalar(0.78 + 0.18 * n + 0.09 * Math.sin(n * 11))
+      else if (type === 9) paint.lerp(violet, 0.17 * (1 + Math.sin(n * 5 + 10 * y)))
+      else paint.multiplyScalar(0.78 + 0.18 * n + 0.09 * Math.sin(n * 11))
       const hex = paint.getHex()
       pixels.set([hex >> 16, (hex >> 8) & 255, hex & 255, 255], (row * width + col) * 4)
     }
@@ -47,7 +50,23 @@ export function planet(type: number, color: number) {
   map.minFilter = T.LinearMipmapLinearFilter
   map.magFilter = T.LinearFilter
   map.needsUpdate = true
-  if (type >= 9) return new T.MeshBasicMaterial({ map })
+  if (type >= 9) {
+    const glow = new T.MeshBasicMaterial({ map })
+    glow.onBeforeCompile = (shader) => {
+      shader.uniforms.seconds = seconds
+      shader.fragmentShader =
+        'uniform float seconds;\n' +
+        shader.fragmentShader.replace(
+          '#include <map_fragment>',
+          `
+      vec2 flow=vec2(.035*seconds,.022*sin(seconds+vMapUv.x*12.566));
+      vec3 swirl=texture2D(map,vMapUv+flow).rgb;
+      diffuseColor.rgb=mix(texture2D(map,vMapUv).rgb,swirl,.48+.32*cos(seconds+vMapUv.y*16.));
+      `,
+        )
+    }
+    return glow
+  }
   const material = new T.MeshStandardMaterial({ map, roughness: 0.78 })
   material.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(

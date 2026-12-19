@@ -1,3 +1,4 @@
+import { sparks } from '../../../graphics/particles.ts'
 import * as THREE from 'three'
 import { showMessage, ball } from './player.ts'
 import { ROCKET_COST, burnMaterial, rocketMaterial } from './materials.ts'
@@ -29,6 +30,9 @@ function launchRocket(from: THREE.Vector3) {
   const fire = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.6, 12), burnMaterial)
   fire.position.y = -0.8
   fire.rotation.x = Math.PI
+  const tail = sparks(THREE, 'lava', 26)
+  tail.scale.set(0.4, 1.35, 0.4)
+  fire.add(tail)
   mesh.add(body, nose, fire)
   mesh.position.copy(from).add(new THREE.Vector3(0, 1, 0))
   scene.add(mesh)

@@ -26,7 +26,7 @@ const bossMaterial = new THREE.MeshStandardMaterial({
   emissiveIntensity: 0.5,
 })
 const goldMaterial = new THREE.MeshStandardMaterial({ color: 0xffcc00, emissive: 0xaa7700, metalness: 0.6 })
-const holeMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 })
+const holeMaterial = new THREE.MeshBasicMaterial({ color: 0x1d152b })
 const warnMaterial = new THREE.MeshBasicMaterial({ color: 0xff8800, transparent: true, opacity: 0.6 })
 const effects: { mesh: THREE.Mesh; timer: number; grow: boolean }[] = []
 

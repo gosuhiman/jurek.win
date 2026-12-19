@@ -1,3 +1,4 @@
+import { sky } from '../../../graphics/sky.ts'
 import { terrain } from './landscape.ts'
 import type { World } from './types.ts'
 // Swiaty: budowanie mapy, przechodzenie miedzy swiatami i powrot potworow.
@@ -89,7 +90,7 @@ export function goToWorld(name: string) {
   const world = game.worlds[name]
   game.current = world
   scene.add(world.group)
-  scene.background = new THREE.Color(world.info.sky)
+  scene.background = sky(THREE, world.info.sky)
   showWorldTitle(world.info.title)
 
   // Wracamy tam, gdzie bylismy ostatnio, albo na srodek mapy

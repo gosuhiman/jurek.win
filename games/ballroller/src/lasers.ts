@@ -1,6 +1,7 @@
+import { laser } from '../../../graphics/laser.ts'
 import * as THREE from 'three'
 import type { Level } from './types.ts'
-import { LASER_CYCLE, beamMaterial, LASER_Y, TALL_HEIGHTS } from './materials.ts'
+import { LASER_CYCLE, LASER_Y, TALL_HEIGHTS } from './materials.ts'
 export function addLaser(lv: Level, r: number, from: THREE.Vector3, to: THREE.Vector3, tall: boolean) {
   const group = lv.group
   const emitterMaterial = new THREE.MeshStandardMaterial({
@@ -19,7 +20,7 @@ export function addLaser(lv: Level, r: number, from: THREE.Vector3, to: THREE.Ve
     emitter.position.copy(a)
     group.add(emitter)
     // Promień lasera
-    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, a.distanceTo(b), 8), beamMaterial)
+    const beam = laser(THREE, a.distanceTo(b), 0.12)
     beam.position.copy(a).lerp(b, 0.5)
     beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize())
     group.add(beam)

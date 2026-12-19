@@ -14,7 +14,7 @@ export default {
   travelKey: 'KeyG',
   sky: 0x1a0b1f,
   ground: 0x3a3340,
-  sign: 0x000000,
+  sign: 0x221831,
   monsters: { normal: 3, big: 3, magic: 2, bomber: 1 },
 
   build(world: World) {

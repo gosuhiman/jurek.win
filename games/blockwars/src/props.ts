@@ -95,7 +95,7 @@ export function addLockedHouse(world: World, x: number, z: number, target: strin
   house.add(walls)
   const roof = new THREE.Mesh(
     new THREE.ConeGeometry(HOUSE_SIZE * 0.85, 2, 4),
-    new THREE.MeshStandardMaterial({ color: 0x000000 }),
+    new THREE.MeshStandardMaterial({ color: 0x1f1b31 }),
   )
   roof.position.y = 4
   roof.rotation.y = Math.PI / 4

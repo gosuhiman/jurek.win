@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { levels, expansionStart, priceFactor } from './levels.ts'
 import { header, footer, shop } from './mine.ts'
 import { round } from './round.ts'
-import { blocks, forest, peaks, backWall } from './terrain.ts'
+import { cinders, blocks, forest, peaks, backWall } from './terrain.ts'
 import { sky, status } from './scene.ts'
 import { spawnZombie } from './combat.ts'
 import { owned, types } from './equipment.ts'
@@ -14,6 +14,7 @@ gate.hidden = true
 header.append(gate)
 function paintBlocks() {
   backWall.visible = round.level > 0
+  cinders.visible = round.level >= 3
   backWall.material.uniforms.depthLevel.value = Math.min(4, round.level)
   sky.visible = false
   peaks.forEach((peak) => (peak.visible = !round.level))

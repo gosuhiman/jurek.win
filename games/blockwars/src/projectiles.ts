@@ -1,3 +1,4 @@
+import { sparks } from '../../../graphics/particles.ts'
 // Pociski potworow: bomby (leca lukiem i wybuchaja) i naboje bossa (leca prosto).
 import * as THREE from 'three'
 import { game } from './state.ts'
@@ -20,6 +21,9 @@ export function makeBomb() {
     new THREE.MeshBasicMaterial({ color: 0xff1744 }),
   )
   fuse.position.y = 0.28
+  const flare = sparks(THREE, 'lava', 12)
+  flare.scale.set(0.25, 0.36, 0.25)
+  fuse.add(flare)
   bomb.add(fuse)
   return bomb
 }
@@ -74,6 +78,9 @@ export function updateBombs(dt: number) {
       new THREE.BoxGeometry(size, size, size),
       new THREE.MeshBasicMaterial({ color: 0xff9100, transparent: true, opacity: 0.8 }),
     )
+    const debris = sparks(THREE, 'lava', 70)
+    debris.scale.set(size, size, size)
+    bomb.mesh.add(debris)
     bomb.mesh.position.set(bomb.toX, 0.5, bomb.toZ)
     bomb.mesh.scale.setScalar(0.3)
     world.group.add(bomb.mesh)

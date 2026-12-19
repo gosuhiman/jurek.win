@@ -1,3 +1,4 @@
+import { surfaces } from '../../../graphics/surfaces.ts'
 import * as THREE from 'three'
 import { loadLevel, checkFinish } from './progress.ts'
 import { camera, scene, renderer } from './scene.ts'
@@ -8,6 +9,16 @@ import { updateGhosts, updateLava, updatePlates, updateLasers } from './hazards.
 import { updateEffects, updateBoss } from './boss.ts'
 import { updateHelpers } from './helpers.ts'
 import { update } from './movement.ts'
+const textureScene = surfaces(THREE, {
+  base: 'enamel',
+  palette: {
+    steel: [0xdd2222, 0xffffff, 0x111111],
+    grass: [0x669787],
+    rock: [0x444444],
+    energy: [0xff2222, 0x550000],
+    cloth: [0x9933ff],
+  },
+})
 
 // ---------- START GRY ----------
 loadLevel(0)
@@ -33,6 +44,7 @@ renderer.setAnimationLoop(() => {
   }
   round.messageTimer -= dt
   if (round.messageTimer <= 0) message.textContent = ''
+  textureScene(scene)
   renderer.render(scene, camera)
 })
 

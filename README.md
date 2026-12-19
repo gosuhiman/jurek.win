@@ -16,6 +16,10 @@ Nowa gra pozostaje poza katalogiem. Repozytorium jest publiczne, więc po wysła
 
 ## Sprawdzenie katalogu
 
+Wspólne tekstury, shadery i cząsteczki są w `graphics/`. Przed pierwszym
+sprawdzeniem typów uruchom `npm run setup` w katalogu głównym. Polecenie
+instaluje również typy Three.js dla wspólnych modułów.
+
 ```sh
 npm run setup
 npm run lint

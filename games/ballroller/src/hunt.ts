@@ -1,3 +1,4 @@
+import { laser } from '../../../graphics/laser.ts'
 import * as THREE from 'three'
 import { type HuntShot } from './types.ts'
 import { CAUGHT_GO_BACK_TO } from './levels.ts'
@@ -67,7 +68,7 @@ function updateHunt(time: number, dt: number, loadLevel: (index: number) => void
       // STRZAŁ! Laser z duszka w kółko na ziemi
       const from = s.hunter.position.clone()
       const to = s.ring.position.clone()
-      s.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, from.distanceTo(to), 8), beamMaterial)
+      s.beam = laser(THREE, from.distanceTo(to), 0.25)
       s.beam.position.copy(from).lerp(to, 0.5)
       s.beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize())
       scene.add(s.beam)

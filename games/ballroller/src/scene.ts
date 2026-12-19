@@ -1,9 +1,10 @@
+import { sky } from '../../../graphics/sky.ts'
 import * as THREE from 'three'
 
 // Scena, kamera i renderer
 const scene = new THREE.Scene()
 scene.fog = new THREE.FogExp2(0xa6d7f0, 0.015)
-scene.background = new THREE.Color(0x87ceeb)
+scene.background = sky(THREE, 0x87ceeb)
 
 const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 500)
 const renderer = new THREE.WebGLRenderer({ antialias: true })
@@ -37,10 +38,10 @@ sun.shadow.camera.bottom = -30
 scene.add(sun)
 scene.add(sun.target)
 
-// Duża szara plansza
+// Trawa pod torem
 const ground = new THREE.Mesh(
   new THREE.PlaneGeometry(600, 600),
-  new THREE.MeshStandardMaterial({ color: 0x669787 }),
+  new THREE.MeshStandardMaterial({ color: 0x669787, name: 'Turf' }),
 )
 ground.rotation.x = -Math.PI / 2
 ground.position.y = -1 // plansza jest trochę niżej, żeby było widać kulkę w dołkach

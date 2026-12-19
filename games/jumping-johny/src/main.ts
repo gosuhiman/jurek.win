@@ -1,3 +1,5 @@
+import { surfaces } from '../../../graphics/surfaces.ts'
+import * as T from 'three'
 import { camera, scene, renderer, followWithSun } from './render.ts'
 import { hero, pulseEyes } from './models.ts'
 import { advanceFrame } from './clock.ts'
@@ -7,6 +9,15 @@ import { round } from './round.ts'
 import { animateLava } from './layout.ts'
 import { update } from './simulation.ts'
 import './controls.ts'
+const textureScene = surfaces(T, {
+  base: 'cloth',
+  palette: {
+    grass: [0x56c796],
+    energy: [0xff2054, 0x00ff36],
+    steel: [0xffa309, 0xffc234, 0xffd12a],
+    skin: [0xffe5b3],
+  },
+})
 
 let previous = performance.now()
 document.addEventListener('visibilitychange', () => {
@@ -25,6 +36,7 @@ function frame(time: number) {
   previous = time
   pulseEyes(time / 1000)
   followWithSun(hero.position)
+  textureScene(transition.onMap && round.worldMap ? round.worldMap.scene : scene)
   if (transition.onMap && round.worldMap) renderer.render(round.worldMap.scene, round.worldMap.camera)
   else renderer.render(scene, camera)
   if (!round.ready) {

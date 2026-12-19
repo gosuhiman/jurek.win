@@ -1,3 +1,4 @@
+import { sparks } from '../../../graphics/particles.ts'
 import { createSurface } from './surface.ts'
 import { buildWalls } from './walls.ts'
 import { addLaser } from './lasers.ts'
@@ -93,7 +94,13 @@ function buildLevel(map: string[]) {
 
       if (type === 'S') lv.startPos.set(x, 0, z)
       if ('#LH'.includes(type) && !isCorner) lv.ghostSpots.push({ x, z })
-      if (type === 'V') lv.lavaTiles.push({ x, z })
+      if (type === 'V') {
+        lv.lavaTiles.push({ x, z })
+        const ash = sparks(THREE, 'lava', 72)
+        ash.scale.set(TILE, 2.1, TILE)
+        ash.position.set(x, 0.04, z)
+        group.add(ash)
+      }
 
       if (type === 'F') {
         lv.finishTile = { x, z }
@@ -170,7 +177,7 @@ function buildBumpyTile(
   const pos = geo.attributes.position
   const colors = []
   const gray = new THREE.Color(0x444444)
-  const hole = new THREE.Color(0x000000)
+  const hole = new THREE.Color(0x1d152b)
   const dip = new THREE.Color(0x5a4632)
   for (let i = 0; i < pos.count; i++) {
     const wx = x + pos.getX(i)

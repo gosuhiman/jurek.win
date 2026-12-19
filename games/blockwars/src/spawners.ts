@@ -1,3 +1,4 @@
+import { sparks, seconds } from '../../../graphics/particles.ts'
 import type { World, Spawner } from './types.ts'
 // Respawny (portale): czerwone bramy, z ktorych co jakis czas wychodza nowe potwory.
 import * as THREE from 'three'
@@ -29,7 +30,25 @@ export function addSpawner(world: World, x: number, z: number) {
     new THREE.MeshBasicMaterial({ color: 0xff1a1a, transparent: true, opacity: 0.75 }),
   )
   glow.position.y = 1.9
-  gate.add(glow)
+  glow.material.name = 'Spectre'
+  glow.material.onBeforeCompile = (shader) => {
+    shader.uniforms.seconds = seconds
+    shader.fragmentShader =
+      'uniform float seconds;\n' +
+      shader.fragmentShader.replace(
+        '#include <color_fragment>',
+        `
+    vec2 p=vMapUv-.5;
+    float wave=sin(24.*length(p)+2.*sin(4.*atan(p.y,p.x)-seconds*2.)-seconds*4.);
+    diffuseColor.rgb*=.58+.4*wave;
+    diffuseColor.rgb+=vec3(.55,.17,.025)*pow(max(wave,0.),5.);
+    `,
+      )
+  }
+  const fire = sparks(THREE, 'lava', 36)
+  fire.scale.set(2, 3.8, 0.56)
+  fire.position.y = 0.2
+  gate.add(glow, fire)
   gate.position.set(x, 0, z)
   world.group.add(gate)
   world.spawners.push({ x, z, timer: SPAWN_TIME, bigTimer: BIG_SPAWN_TIME, glow })

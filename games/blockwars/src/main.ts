@@ -1,3 +1,4 @@
+import { surfaces } from '../../../graphics/surfaces.ts'
 import { tide } from './landscape.ts'
 // Start gry i glowna petla. Ten plik tylko laczy pozostale pliki w calosc:
 //   engine.ts    - scena, kamera, swiatlo          state.ts   - stan gry (serca, rzeczy, swiat)
@@ -26,6 +27,16 @@ import { rememberPlace } from './rewind.ts'
 import { WORLDS, START_WORLD } from './worlds/index.ts'
 import './rewards.ts'
 import './input.ts'
+const textureScene = surfaces(THREE, {
+  base: 'voxel',
+  palette: {
+    oak: [0x854124, 0x5d4037, 0x704739, 0x4a2f1a],
+    glass: [0x81d4fa],
+    brick: [0x874936, 0xf5deb3, 0xffe082, 0xffab91, 0xb3e5fc, 0xe1bee7],
+    steel: [0x68505b, 0x1c1c1c],
+    cloth: [0x2255cc, 0xff3b30],
+  },
+})
 
 // Napis na dole ekranu: wazna wiadomosc albo podpowiedz, co nacisnac
 function updateHints(dt: number) {
@@ -85,5 +96,6 @@ renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05)
   update(dt)
   tide.value = performance.now() / 1000
+  textureScene(scene)
   renderer.render(scene, camera)
 })

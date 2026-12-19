@@ -1,3 +1,5 @@
+import { sparks } from '../../../../graphics/particles.ts'
+import { molten } from '../../../../graphics/magma.ts'
 import type { MonsterType, Parts } from '../types.ts'
 // Rodzaje potworow. Zeby dodac nowego potwora, dopisz go do MONSTER_TYPES na dole pliku.
 //
@@ -152,11 +154,17 @@ function lavaBody(m: THREE.Group) {
     z: number,
     parent = m,
   ) => {
-    const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color }))
+    const material = new THREE.MeshStandardMaterial({ color })
+    molten(THREE, material)
+    const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material)
     box.position.set(x, y, z)
     parent.add(box)
     return box
   }
+  const crown = sparks(THREE, 'lava', 55)
+  crown.position.y = 2.3
+  crown.scale.set(0.83, 1.1, 0.65)
+  m.add(crown)
   const body = makeBox(0.9, 1.0, 0.55, rock)
   body.position.y = 1.25
   m.add(body)

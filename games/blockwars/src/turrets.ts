@@ -1,3 +1,4 @@
+import { laser } from '../../../graphics/laser.ts'
 import type { Turret } from './types.ts'
 // Wiezyczki: stawiasz je klawiszem P (zwykla) albo O (lepsza) i same strzelaja w potwory.
 import * as THREE from 'three'
@@ -56,10 +57,7 @@ export function placeTurret(better = false) {
   bar.position.y = 2.4
   mesh.add(bar)
   // Promien strzalu (widac go tylko przez chwile)
-  const beam = new THREE.Mesh(
-    new THREE.BoxGeometry(0.1, 0.1, 1),
-    new THREE.MeshBasicMaterial({ color: 0xffea00 }),
-  )
+  const beam = laser(THREE, 1, 0.065, 0xffa414)
   beam.visible = false
   world.group.add(beam)
 
@@ -173,7 +171,8 @@ export function updateTurrets(dt: number) {
       (turret.z + target.position.z) / 2,
     )
     turret.beam.lookAt(target.position.x, aimY, target.position.z)
-    turret.beam.scale.z = Math.hypot(targetDist, aimY - 1.45)
+    turret.beam.rotateX(Math.PI / 2)
+    turret.beam.scale.y = Math.hypot(targetDist, aimY - 1.45)
     turret.beam.visible = true
     turret.beamTimer = 0.12
     damageMonster(target, turret.damage, turret.x, turret.z, 0.6)

@@ -1,3 +1,5 @@
+import { sparks } from '../../../../graphics/particles.ts'
+import { molten } from '../../../../graphics/magma.ts'
 import type { World } from '../types.ts'
 // Kraina Bossa: skaly, lawa i boss. Wchodzi sie tu przez czarny domek w dzungli (trzeba miec klucz).
 import * as THREE from 'three'
@@ -26,8 +28,12 @@ export default {
     for (let i = 0; i < 30; i++) {
       const pool = new THREE.Mesh(
         new THREE.BoxGeometry(rand(2, 6), 0.06, rand(2, 6)),
-        new THREE.MeshBasicMaterial({ color: pick([0xff5a00, 0xff8f00, 0xffd200]) }),
+        new THREE.MeshStandardMaterial({ color: pick([0xff5a00, 0xff8f00, 0xffd200]) }),
       )
+      molten(THREE, pool.material)
+      const embers = sparks(THREE, 'lava', 26)
+      embers.scale.set(pool.geometry.parameters.width, 2, pool.geometry.parameters.depth)
+      pool.add(embers)
       pool.position.set(rand(-55, 55), 0.03, rand(-55, 55))
       world.group.add(pool)
     }

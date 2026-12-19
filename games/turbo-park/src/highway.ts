@@ -1,3 +1,5 @@
+import { sparks, seconds } from '../../../graphics/particles.ts'
+import { flowTexture, lavaGLSL } from '../../../graphics/magma.ts'
 import * as T from 'three'
 import { scene } from './scene.ts'
 import { raceLength } from './rules.ts'
@@ -50,11 +52,15 @@ grit.generateMipmaps = true
 grit.minFilter = T.LinearMipmapLinearFilter
 grit.magFilter = T.LinearFilter
 grit.needsUpdate = true
-const time = { value: 0 },
-  goal = { value: 0 }
+const goal = { value: 0 }
 const asphalt = new T.MeshBasicMaterial()
 asphalt.onBeforeCompile = (shader) => {
-  Object.assign(shader.uniforms, { grit: { value: grit }, time, goal })
+  Object.assign(shader.uniforms, {
+    grit: { value: grit },
+    convection: { value: flowTexture(T) },
+    seconds,
+    goal,
+  })
   shader.vertexShader =
     'varying vec2 track;\n' +
     shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntrack=uv;')
@@ -62,7 +68,8 @@ asphalt.onBeforeCompile = (shader) => {
     `
  varying vec2 track;
  uniform sampler2D grit;
- uniform float time,goal;
+ uniform float goal;
+ ${lavaGLSL}
  float stripe(float d,float w){
    float aa=clamp(fwidth(d)*.55,.001,.34);
    return 1.-smoothstep(w-aa,w+aa,abs(d));
@@ -80,8 +87,7 @@ asphalt.onBeforeCompile = (shader) => {
  road=mix(road,vec3(1.,.88,.75),max(dash,stripe(x-6.78,.075)));
  road+=vec3(.04,.65,.82)*exp(-9.*abs(x-7.03));
  if(mod(s-100.,200.)<14. && s>0. && s<goal){
-   float wave=sin(track.x*2.+time+sin(s*1.9))+sin(s*3.-time*2.+track.x);
-   road=mix(vec3(.84,.018,.002),vec3(1.,.79,.04),smoothstep(.0,1.6,wave+grain));
+   road=magma(track*.19);
  }
  diffuseColor.rgb=road;
  `,
@@ -121,8 +127,14 @@ for (const side of [-1, 1])
     ],
     kerb,
   )
+const ash = sparks(T, 'lava', 185)
+ash.scale.set(14, 2.8, 13)
+scene.add(ash)
 export function moveHighway() {
   highway.position.set(-center(round.distance), 0, round.distance)
-  time.value = round.now
+  const pit = 100 + 200 * Math.floor((round.distance + 72) / 200)
+  const gap = pit + 7 - round.distance
+  ash.visible = pit < round.goal && gap < 130 && gap > -20
+  ash.position.set(bend(gap), 0.09, -gap)
   goal.value = round.goal
 }

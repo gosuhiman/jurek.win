@@ -15,7 +15,7 @@ for (let i = -5; i <= 5; i++) {
     town.add(street)
   }
 }
-const batches = new Map<T.BufferGeometry, [T.Matrix4, number][]>()
+const batches = new Map<string, { geo: T.BufferGeometry; finish: string; list: [T.Matrix4, number][] }>()
 function staticPart(
   geo: T.BufferGeometry,
   color: number,
@@ -26,8 +26,17 @@ function staticPart(
   h: number,
   d: number,
 ) {
-  if (!batches.has(geo)) batches.set(geo, [])
-  batches.get(geo)!.push([new T.Matrix4().makeScale(w, h, d).setPosition(x, y, z), color])
+  const finish =
+    color === white
+      ? 'Snow'
+      : color === 0x147865
+        ? 'Needles'
+        : color === gold || color === 0xffcb43 || color === 0xffd379
+          ? 'Glass'
+          : 'SnowBrick'
+  const key = geo.uuid + finish
+  if (!batches.has(key)) batches.set(key, { geo, finish, list: [] })
+  batches.get(key)!.list.push([new T.Matrix4().makeScale(w, h, d).setPosition(x, y, z), color])
 }
 for (let i = -5; i < 5; i++)
   for (let j = -5; j < 5; j++) {
@@ -74,15 +83,12 @@ for (let i = -5; i < 5; i++)
       staticPart(cube, white, x - 10, 0.035, z + a, 0.15, 0.02, 1.7)
     }
   }
-for (const [geo, list] of batches) {
-  const mesh = new T.InstancedMesh(geo, paintedCity(), list.length)
+for (const { geo, finish, list } of batches.values()) {
+  const mesh = new T.InstancedMesh(geo, new T.MeshStandardMaterial({ name: finish }), list.length)
   list.forEach(([matrix, color], i) => {
     mesh.setMatrixAt(i, matrix)
     mesh.setColorAt(i, new T.Color(color))
   })
   town.add(mesh)
-}
-function paintedCity() {
-  return new T.MeshStandardMaterial()
 }
 export { houses, town, deliveries }
