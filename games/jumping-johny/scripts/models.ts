@@ -1,4 +1,4 @@
-// Run with node --experimental-strip-types scripts/models.ts. Geometry is baked once, outside the game.
+// Run with node scripts/models.ts. Geometry is baked once, outside the game.
 import * as T from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
 import { writeFile } from 'node:fs/promises'

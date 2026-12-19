@@ -1,6 +1,6 @@
 # Jumping Johny
 
-Gra działa w przeglądarce bez serwera aplikacji. Kod gry, generator, testy i konfigurację Vite sprawdza TypeScript w trybie ścisłym. Używaj Node 24, tak jak w CI.
+Gra działa w przeglądarce bez serwera aplikacji. Kod gry, generator, testy i konfigurację Vite sprawdza TypeScript w trybie ścisłym. Używaj najnowszej stabilnej wersji Node.js, tak jak w CI.
 
 - `npm ci` instaluje wersje z pliku blokady. `npm run dev` uruchamia Vite.
 - `npm test` sprawdza między innymi graf poziomów, kolizje, czas symulacji, komunikaty zespołu, modele GLB i animacje.

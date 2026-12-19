@@ -1,6 +1,6 @@
 # jurek.win
 
-Katalog i gry mają wspólną historię Git. Katalog jest w `site/`, a każda gra ma własny folder w `games/`. Używaj Node.js 24 i npm. Polecenia wykonuj w głównym folderze projektu.
+Katalog i gry mają wspólną historię Git. Katalog jest w `site/`, a każda gra ma własny folder w `games/`. Używaj najnowszej stabilnej wersji Node.js i npm. CI wybiera wersję Node.js na podstawie aliasu `node` w pliku `.nvmrc`. Polecenia wykonuj w głównym folderze projektu.
 
 ## Nowa gra
 
