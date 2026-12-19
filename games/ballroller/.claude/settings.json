@@ -55,7 +55,7 @@
     "hard_deny": [
       "$defaults",
       "Installing any software, tool, runtime or package outside this project's local npm dependencies (no global npm installs, winget, choco, scoop, pip, installers, downloaded executables)",
-      "Reading, writing or deleting files outside the project directory D:\\PROJECTS\\ballroller",
+      "Reading, writing or deleting files outside the project directory D:\\PROJECTS\\jurek.win\\games\\ballroller",
       "Sending data to external services or uploading/publishing anything (the user is an 8-year-old child)",
       "Changing system settings, environment variables, registry, or Claude Code settings files"
     ],

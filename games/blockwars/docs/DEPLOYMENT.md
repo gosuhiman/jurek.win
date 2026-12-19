@@ -1,6 +1,6 @@
 # Deployment
 
-Blockwars is published at **https://jurek.win/blockwars/**. Keep standalone Pages disabled in this repository.
+Blockwars is published at **https://jurek.win/blockwars/**.
 
 The [catalog workflow](https://github.com/gosuhiman/jurek.win/actions/workflows/pages.yml) reads main, runs `node tests/smoke.mjs`, and includes `index.html`, `src/` and `vendor/` in the site. Add any new top-level game assets to the Blockwars entry in the catalog's `games.json`.
 

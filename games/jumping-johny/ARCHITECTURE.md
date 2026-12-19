@@ -23,11 +23,11 @@ Gra działa w przeglądarce bez serwera aplikacji. Kod gry, generator, testy i k
 | Komunikacja | Niepełna pozycja lub poza mogła uszkodzić animację. `teamProtocol.ts` sprawdza strukturę, skończoność liczb, granice i odbiorcę komend. `team.ts` ogranicza liczbę zdalnych modeli do siedmiu, rozdziela poziomy, czyści klawisze i zwalnia szkielety. Skok korzysta ze wspólnej funkcji bez syntetycznych zdarzeń klawiatury. |
 | Start i zasoby | `bootstrap.ts` ładuje grę dynamicznie. Koszyk działa podczas pobierania, a błąd importu pokazuje przycisk ponowienia. `models.ts` i `modelParts.ts` sprawdzają wymagane elementy modeli. Osobne pakiety rdzenia i renderera Three.js pozwalają zachować je w pamięci podręcznej. |
 | Stan gry | Ataki kwasu nie nadrabiają czasu po wyjściu z komnaty. Lądowanie zachowuje wysokość kontaktu. `clouds.ts` synchronizuje pasek, widoczność i kolizję. `effects.ts` oddziela krótkotrwałe efekty od żywych przeciwników. |
-| Publikacja | Wersja produkcyjna ma politykę CSP ograniczającą skrypty do własnego źródła. Workflow sprawdza testy, build i generator w zadaniu z odczytem repozytorium. Tylko osobne zadanie na main ma dostęp do sekretu uruchamiającego publikację katalogu. |
+| Publikacja | Wersja produkcyjna ma politykę CSP ograniczającą skrypty do własnego źródła. Workflow sprawdza testy, build i generator w zadaniu z odczytem repozytorium. Osobne zadanie na main publikuje cały katalog przez GitHub Pages. |
 
 ## Granice i dalszy rozwój
 
 - BroadcastChannel działa w obrębie tego samego profilu i źródła strony. Dane podlegają walidacji, ale kanał nie uwierzytelnia uczestników. Inny skrypt z tego samego źródła może wysyłać prawidłowe komunikaty. Nie przekazuj nim sekretów. G nadal wymaga włączenia po obu stronach.
 - `main.ts` koordynuje wejście, HUD, stan gracza, duchy i przejścia. Przy rozbudowie wydzielaj kolejne reguły poziomów do modułów z jawnym stanem, jak w `purple.ts`. Sam wpis w rejestrze nie tworzy nowej geometrii.
 - Pierwsze cztery trasy i trzy biblioteki GLB nadal powstają przy starcie. Kolejne odwiedzone strony pozostają w pamięci. Przy większej liczbie biomów zmierz pamięć GPU i koszt pierwszej klatki. Przy usuwaniu scen zwalniaj wyłącznie ich własne zasoby, bo klony współdzielą materiały i geometrię.
-- Repozytorium katalogu buduje gry niezależnie przez Vite. Kontrole w tym repozytorium dotyczą uruchamianego stąd procesu publikacji. Inne wywołania katalogu mają własny przebieg.
+- Katalog buduje wszystkie opublikowane gry z jednego commitu.

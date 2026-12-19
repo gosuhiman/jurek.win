@@ -1,0 +1,11 @@
+{
+  "name": "jurek-win",
+  "private": true,
+  "scripts": {
+    "new-game": "node scripts/new-game.mjs",
+    "setup": "node scripts/setup.mjs",
+    "test": "node games/blockwars/tests/smoke.mjs && npm --prefix games/jumping-johny test && npm --prefix games/jumping-johny run typecheck",
+    "build": "node build.mjs",
+    "preview": "node preview.mjs"
+  }
+}

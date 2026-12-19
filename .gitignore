@@ -1,2 +1,8 @@
 _site/
-.games/
+node_modules/
+/games/*/dist/
+.vite/
+.cache/
+.env*
+*.log
+.claude/settings.local.json

@@ -6,13 +6,14 @@ import { fileURLToPath } from 'node:url'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const read = path => readFileSync(path, 'utf8')
 const games = JSON.parse(read('games.json'))
-const sources = resolve(process.argv[2] || '..')
+const sources = resolve('games')
 rmSync('_site', { recursive: true, force: true })
 cpSync('site', '_site', { recursive: true })
 const cards = []
 for (const {slug, name, description, controls, files, vite} of games) {
   if (!/^[a-z0-9-]+$/.test(slug)) throw Error(slug)
   const cwd = join(sources, slug)
+  readFileSync(join('site', 'art', slug + '.webp'))
   const out = resolve('_site', slug)
   mkdirSync(out)
   if (vite) {

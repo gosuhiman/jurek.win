@@ -16,7 +16,7 @@ Projektem kieruje **Jurek, 8 lat**. Mówi do Claude głosem (dyktowanie), więc:
 
 ## Zasady bezpieczeństwa (ważne)
 - Wolno instalować **tylko lokalne pakiety npm** do tego projektu (`npm install <pakiet>`). Żadnych instalacji globalnych (`-g`), żadnego winget/choco/scoop/pip, żadnych instalatorów ani pobierania plików z internetu.
-- Pracuj tylko w folderze `D:\PROJECTS\ballroller`. Nie ruszaj plików poza nim.
+- Pracuj tylko w folderze `D:\PROJECTS\jurek.win\games\ballroller`. Nie ruszaj plików poza nim.
 - Nie zmieniaj ustawień Claude Code (`.claude/`) ani ustawień systemu.
 - Niczego nie publikuj ani nie wysyłaj na zewnątrz.
 

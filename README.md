@@ -1,38 +1,34 @@
 # jurek.win
 
-Katalog gier Jurka. Jedna witryna GitHub Pages, cztery niezależne repozytoria.
-Gry trafiają do /blockwars/, /ballroller/ i /jumping-johny/. Nie trzeba zmieniać strony gosuhiman.github.io.
+Katalog i gry mają wspólną historię Git. Katalog jest w `site/`, a każda gra ma własny folder w `games/`. Używaj Node.js 24 i npm. Polecenia wykonuj w głównym folderze projektu.
 
-## Podgląd na komputerze
-
-Użyj Node.js 24. Foldery jurek.win, blockwars, ballroller i jumping-johny powinny leżeć obok siebie.
-W folderze jurek.win wykonaj:
+## Nowa gra
 
 ```sh
-npm ci --prefix ../ballroller
-npm ci --prefix ../jumping-johny
-node build.mjs
-node preview.mjs
+npm run new-game -- kosmiczny-kot
+cd games/kosmiczny-kot
+codex
 ```
 
-Otwórz http://127.0.0.1:4173/ i zatrzymaj serwer przez Ctrl+C.
-Po zmianach powtórz budowanie i odśwież stronę. Skrypt tworzy katalog _site od nowa.
-Do publikacji trafiają tylko jego pliki. Gry źródłowe pozostają bez zmian.
+Wybierz nazwę z małych liter bez polskich znaków, cyfr i myślników. Zacznij od litery. Polecenie tworzy grę w łapanie gwiazdki, instrukcje dla Codex i instaluje Vite oraz Three.js. W folderze gry uruchom `npm run dev`. Po pobraniu istniejącej gry z Git najpierw wykonaj `npm ci`. Dla Blockwars użyj `node server.js`.
+
+Nowa gra pozostaje poza katalogiem. Repozytorium jest publiczne, więc po wysłaniu zmian do GitHub kod będzie widoczny dla wszystkich.
+
+## Sprawdzenie katalogu
+
+```sh
+npm run setup
+npm test
+npm run build
+npm run preview
+```
+
+Otwórz http://127.0.0.1:4173/ i zatrzymaj serwer przez Ctrl+C. Po zmianach ponów budowanie i odśwież stronę. Polecenie setup instaluje zależności gier Vite z listy `games.json`.
 
 ## Publikacja
 
-Stronę https://jurek.win/ publikuje wyłącznie [Publikacja gier](https://github.com/gosuhiman/jurek.win/actions/workflows/pages.yml). GitHub Pages w repozytorium katalogu korzysta z GitHub Actions i wymusza HTTPS. W repozytoriach gier Pages pozostaje wyłączone.
+Po zgodzie rodzica dodaj wpis w `games.json` na wzór Ballroller oraz okładkę `site/art/<slug>.webp` w proporcji 2:1. Nazwa folderu gry to jej slug. Dla gier Vite ustaw `"vite": true`, dla statycznych podaj listę `files` jak w Blockwars. Używaj względnych ścieżek. Sprawdź przycisk powrotu do katalogu.
 
-Każda publikacja pobiera aktualne gałęzie main wszystkich gier. Podsumowanie zadania build zawiera odnośniki do konkretnych wersji. Jeśli testy Blockwars lub kompilacja Ballroller lub Jumping Johny zakończą się błędem, poprzednia wersja strony pozostanie dostępna.
+[GitHub Actions](https://github.com/gosuhiman/jurek.win/actions/workflows/pages.yml) sprawdza pull requesty. Po wysłaniu zmian na main lub ręcznym uruchomieniu na main publikuje zawartość `_site/` pod https://jurek.win/. Gra trafia pod adres `/<slug>/`. Ustawienia domeny opisuje [dokumentacja](games/blockwars/docs/DEPLOYMENT.md).
 
-Aby opublikować ponownie najnowsze wersje, wybierz Actions → Publikacja gier → Run workflow w katalogu albo uruchom:
-
-```sh
-gh workflow run pages.yml --repo gosuhiman/jurek.win --ref main
-```
-
-## Dodawanie gier
-
-Aby dodać grę, dopisz wpis w games.json, dodaj okładkę site/art/<slug>.webp (2:1) i krok pobierania repozytorium do .games/<slug> w procesie publikacji. Dla gry statycznej podaj files, dla Vite ustaw vite na true i dodaj krok npm ci. Używaj względnych ścieżek do zasobów. Sprawdź położenie przycisku powrotu.
-
-Fonty Fredoka i Nunito są dołączone z licencjami w site/fonts. Katalog nie wysyła statystyk. Blockwars zachowuje swój licznik Cloudflare na domenie produkcyjnej.
+Licencje fontów Fredoka i Nunito są w site/fonts. Blockwars korzysta z licznika Cloudflare na domenie produkcyjnej.

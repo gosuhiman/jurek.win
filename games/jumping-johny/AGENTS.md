@@ -27,8 +27,8 @@ After gameplay changes, build and try the affected mechanic in a browser. Check 
 
 ## Repository and Publishing
 
-`origin` is `git@github.com:gosuhiman/jumping-johny.git`. Keep family details out of files and commits.
+Keep family details out of files and commits.
 
 Keep changes inside this project. After verifying each substantial change, commit it locally with a short, imperative subject. Never push or publish unless the parent explicitly requests it.
 
-The separate `../jurek.win/` repository publishes the games. See its README for catalog, cover, and workflow setup.
+See `../../README.md` for catalogue, cover and publication instructions.
