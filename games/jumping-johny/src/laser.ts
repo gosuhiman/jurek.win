@@ -1,6 +1,6 @@
 import * as T from 'three'
 
-const vertexShader=`
+const vertexShader = `
   varying vec2 vUv;
   void main() {
     vUv=uv;
@@ -8,7 +8,7 @@ const vertexShader=`
   }
 `
 
-const shared=`
+const shared = `
   varying vec2 vUv;
   uniform float clock;
   const float tau=6.2831853;
@@ -26,7 +26,7 @@ const shared=`
 `
 
 // Coordinates are in hit radii. The outer red boundary stays fixed during lock-on.
-const reticle=`
+const reticle = `
   vec2 p=(vUv-.5)*5.;
   float r=length(p);
   float a=atan(p.y,p.x)/tau+.5;
@@ -61,7 +61,7 @@ const reticle=`
 `
 
 // A vertical camera-facing ribbon keeps the halo round at every camera heading.
-const beam=`
+const beam = `
   float x=(vUv.x-.5)*4.;
   float y=vUv.y*24.;
   float t=clamp(clock/3.,0.,1.);
@@ -87,7 +87,7 @@ const beam=`
   gl_FragColor=vec4(color,base*min(1.,energy*1.42));
 `
 
-const cage=`
+const cage = `
   float t=clamp(clock/3.,0.,1.);
   float y=vUv.y;
   float band=fract(vUv.x*6.+clock*.88);
@@ -99,56 +99,69 @@ const cage=`
   gl_FragColor=vec4(heat(t),alpha);
 `
 
-export function makeLaser(radius:number) {
-  const target=new T.Group()
-  target.visible=false
-  const uniforms={clock:{value:0}}
-  function layer(geometry:T.BufferGeometry,source:string,order:number) {
-    const mesh=new T.Mesh(geometry,new T.ShaderMaterial({
-      vertexShader,fragmentShader:shared+'\nvoid main(){\n'+source+'\n}',
-      uniforms,transparent:true,depthWrite:false,side:T.DoubleSide
-    }))
-    mesh.renderOrder=order
+export function makeLaser(radius: number) {
+  const target = new T.Group()
+  target.visible = false
+  const uniforms = { clock: { value: 0 } }
+  function layer(geometry: T.BufferGeometry, source: string, order: number) {
+    const mesh = new T.Mesh(
+      geometry,
+      new T.ShaderMaterial({
+        vertexShader,
+        fragmentShader: shared + '\nvoid main(){\n' + source + '\n}',
+        uniforms,
+        transparent: true,
+        depthWrite: false,
+        side: T.DoubleSide,
+      }),
+    )
+    mesh.renderOrder = order
     target.add(mesh)
     return mesh
   }
-  const floor=layer(new T.PlaneGeometry(radius*5,radius*5),reticle,1)
-  floor.rotation.x=-Math.PI/2
-  const grid=layer(new T.CylinderGeometry(radius,radius,1,64,1,true),cage,2)
-  const shaft=layer(new T.PlaneGeometry(4,24),beam,3)
-  shaft.position.y=12
-  const flecks=new T.InstancedMesh(new T.OctahedronGeometry(1),
-    new T.MeshBasicMaterial({depthWrite:false,transparent:true}),36)
-  const pose=new T.Object3D()
+  const floor = layer(new T.PlaneGeometry(radius * 5, radius * 5), reticle, 1)
+  floor.rotation.x = -Math.PI / 2
+  const grid = layer(new T.CylinderGeometry(radius, radius, 1, 64, 1, true), cage, 2)
+  const shaft = layer(new T.PlaneGeometry(4, 24), beam, 3)
+  shaft.position.y = 12
+  const flecks = new T.InstancedMesh(
+    new T.OctahedronGeometry(1),
+    new T.MeshBasicMaterial({ depthWrite: false, transparent: true }),
+    36,
+  )
+  const pose = new T.Object3D()
   flecks.instanceMatrix.setUsage(T.DynamicDrawUsage)
-  flecks.frustumCulled=false
-  flecks.renderOrder=4
+  flecks.frustumCulled = false
+  flecks.renderOrder = 4
   target.add(flecks)
-  for(let i=0;i<flecks.count;i++) {
-    flecks.setColorAt(i,new T.Color([0xff3941,0xffac20,0xfffdd2][i%3]))
+  for (let i = 0; i < flecks.count; i++) {
+    flecks.setColorAt(i, new T.Color([0xff3941, 0xffac20, 0xfffdd2][i % 3]))
   }
-  function animate(secondsLeft:number,camera:T.Camera) {
-    const time=3-secondsLeft
-    uniforms.clock.value=time
-    shaft.rotation.y=Math.atan2(camera.position.x-target.position.x,camera.position.z-target.position.z)
-    shaft.visible=secondsLeft>-.45
-    grid.visible=secondsLeft>-.12
-    grid.scale.y=.25+.65*T.MathUtils.smoothstep(time,0,3)
-    grid.position.y=grid.scale.y/2
-    for(let i=0;i<flecks.count;i++) {
-      const spark=secondsLeft<=0
-      const t=spark ? Math.min(1,-secondsLeft*(1.55+i%5*.18)) : (time*1.14+i*.618)%1
-      const angle=i*2.4+(spark?0:t*1.6)
-      const reach=spark ? (.96+i%7*.19)*t : radius*(1.1-.94*t)
-      const height=spark ? (3+i%6)*t*(1-t) : .04+t*t*2.4
-      const size=Math.sin(Math.PI*t)*(spark ? .042 : .017*Math.min(1,time))
-      pose.position.set(Math.sin(angle)*reach,height,Math.cos(angle)*reach)
-      pose.rotation.set(spark?Math.PI*t:-.35,angle,0,'YXZ')
-      pose.scale.set(size,size*3.6,size)
+  function animate(secondsLeft: number, camera: T.Camera) {
+    const time = 3 - secondsLeft
+    uniforms.clock.value = time
+    shaft.rotation.y = Math.atan2(
+      camera.position.x - target.position.x,
+      camera.position.z - target.position.z,
+    )
+    shaft.visible = secondsLeft > -0.45
+    grid.visible = secondsLeft > -0.12
+    grid.scale.y = 0.25 + 0.65 * T.MathUtils.smoothstep(time, 0, 3)
+    grid.position.y = grid.scale.y / 2
+    for (let i = 0; i < flecks.count; i++) {
+      const spark = secondsLeft <= 0
+      const t = spark ? Math.min(1, -secondsLeft * (1.55 + (i % 5) * 0.18)) : (time * 1.14 + i * 0.618) % 1
+      const angle = i * 2.4 + (spark ? 0 : t * 1.6)
+      const reach = spark ? (0.96 + (i % 7) * 0.19) * t : radius * (1.1 - 0.94 * t)
+      const height = spark ? (3 + (i % 6)) * t * (1 - t) : 0.04 + t * t * 2.4
+      const size = Math.sin(Math.PI * t) * (spark ? 0.042 : 0.017 * Math.min(1, time))
+      pose.position.set(Math.sin(angle) * reach, height, Math.cos(angle) * reach)
+      pose.rotation.set(spark ? Math.PI * t : -0.35, angle, 0, 'YXZ')
+      pose.scale.set(size, size * 3.6, size)
       pose.updateMatrix()
-      flecks.setMatrixAt(i,pose.matrix)
+      flecks.setMatrixAt(i, pose.matrix)
     }
-    flecks.instanceMatrix.needsUpdate=true
+    flecks.instanceMatrix.needsUpdate = true
   }
-  return {target,animate}
+  return { target, animate }
 }

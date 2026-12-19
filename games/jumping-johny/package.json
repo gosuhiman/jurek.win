@@ -5,19 +5,22 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run lint && npm run typecheck && vite build --base=./",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "models": "node --experimental-strip-types scripts/models.ts",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "oxlint -c ../../.oxlintrc.json --deny-warnings src scripts tests vite.config.ts",
+    "prelint": "node ../../scripts/check-source.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
   },
   "devDependencies": {
-    "@types/node": "24.19.5",
+    "@types/node": "26.6.12",
     "@types/three": "0.187.0",
-    "typescript": "5.9.3",
-    "vite": "8.4.2"
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "oxlint": "1.98.0"
   }
 }

@@ -24,6 +24,7 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm run setup
+      - run: npm run lint
       - run: npm test
       - run: npm run models && git diff --exit-code -- src/art
         working-directory: games/jumping-johny

@@ -6,7 +6,6 @@
 // game's own modules are imported directly. Time is simulated by calling update(dt),
 // so the test is fast and deterministic. It checks rules and numbers, NOT how the game looks.
 import module from 'node:module';
-import { pathToFileURL } from 'node:url';
 
 // ---------- Browser stubs ----------
 const handlers = {};
@@ -21,7 +20,7 @@ globalThis.document = {
 };
 
 // ---------- Load the game ----------
-// In the browser the import map in index.html resolves 'three'. Here a resolve hook does it.
+// In the browser Vite resolves 'three'. Here a resolve hook does it.
 const threeStub = new URL('./three-stub.mjs', import.meta.url).href;
 if (module.registerHooks) {
   module.registerHooks({
@@ -35,17 +34,17 @@ if (module.registerHooks) {
     }`));
 }
 const src = name => import(new URL('../src/' + name, import.meta.url).href);
-const { update } = await src('main.js');
-const { game } = await src('state.js');
-const { goToWorld, updateRespawn } = await src('world.js');
-const { makeMonster, updateMonsters } = await src('monsters/monsters.js');
-const { damageMonster } = await src('monsters/damage.js');
-const { updateSpawners } = await src('spawners.js');
-const { hitPlayer } = await src('health.js');
-const { player } = await src('hero.js');
-const { keys } = await src('keys.js');
-const { guideArrows } = await src('guide.js');
-const { WORLDS } = await src('worlds/index.js');
+const { update } = await src('main.ts');
+const { game } = await src('state.ts');
+const { goToWorld, updateRespawn } = await src('world.ts');
+const { makeMonster, updateMonsters } = await src('monsters/monsters.ts');
+const { damageMonster } = await src('monsters/damage.ts');
+const { updateSpawners } = await src('spawners.ts');
+const { hitPlayer } = await src('health.ts');
+const { player } = await src('hero.ts');
+const { keys } = await src('keys.ts');
+const { guideArrows } = await src('guide.ts');
+const { WORLDS } = await src('worlds/index.ts');
 // "g" gathers what the checks below need in one place.
 const g = {
   goToWorld, update, updateSpawners, makeMonster, damageMonster, hitPlayer, player, keys, guideArrows,
@@ -337,8 +336,8 @@ g.goToWorld('swiatynia');
 g.current.monsters.length = 0;
 g.current.spawners.length = 1; // watch one portal
 for (let i = 0; i < 60 / 0.05; i++) g.updateSpawners(0.05);
-let small = g.current.monsters.filter(isType('normal')).length;
-let big = g.current.monsters.filter(isType('big')).length;
+const small = g.current.monsters.filter(isType('normal')).length;
+const big = g.current.monsters.filter(isType('big')).length;
 check('portal: a monster every 20 s and a big one every minute', small === 3 && big === 1, `small ${small}, big ${big}`);
 for (let i = 0; i < 600 / 0.05; i++) g.updateSpawners(0.05);
 check('portals stop at the limit of 10 monsters', g.current.monsters.length === 10, String(g.current.monsters.length));

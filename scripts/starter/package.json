@@ -1,0 +1,22 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run lint && npm run typecheck && vite build --base=./",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "oxlint -c ../../.oxlintrc.json --deny-warnings src tests",
+    "test": "node --test tests/*.test.ts",
+    "prelint": "node ../../scripts/check-source.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "oxlint": "1.98.0",
+    "@types/node": "26.6.12"
+  }
+}

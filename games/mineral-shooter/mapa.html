@@ -27,7 +27,7 @@
 <thead><tr><th>Poziom</th><th>Surowiec</th><th>Sprzedaż 1 bloku</th><th>Zjazd na ten poziom</th></tr></thead>
 <tbody></tbody>
 <script type="module">
-  import { levels } from './src/levels.js';
+  import { levels } from './src/levels.ts';
   const list = document.querySelector('tbody');
   levels.forEach(({name, price, ore}, index) => {
     const row = list.insertRow();

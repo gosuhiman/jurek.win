@@ -7,8 +7,7 @@
       ["A i D lub strzałki", "Skręć na skrzyżowaniu"],
       ["Kliknij czerwony domek", "Dostarcz prezent"],
       ["Spacja", "Przeskocz nad przeszkodą lub zagraj ponownie"]
-    ],
-    "files": ["index.html", "gra.js", "vendor"]
+    ]
   },
   {
     "slug": "turbo-park",
@@ -21,8 +20,7 @@
       ["M / T", "Jedź na plac lub wróć na tor"],
       ["WASD", "Prowadź auto na placu"],
       ["E / R", "Zmień lub napraw auto na placu"]
-    ],
-    "files": ["index.html", "race.js", "vendor", "cannon"]
+    ]
   },
   {
     "slug": "planet-eater",
@@ -33,8 +31,7 @@
       ["Mysz lub palec", "Przytrzymaj, żeby lecieć w wybraną stronę"],
       ["Zielona obwódka", "Połknij obiekt, żeby urosnąć"],
       ["Czerwona obwódka", "Uciekaj, bo cię połknie!"]
-    ],
-    "files": ["index.html", "game.js", "vendor"]
+    ]
   },
   {
     "slug": "mineral-shooter",
@@ -44,8 +41,7 @@
       ["Kliknij skałę", "Rzuć kilofem"],
       ["Kliknij zombie", "Wystrzel strzałę"],
       ["Stoisko", "Kup ulepszenia"]
-    ],
-    "vite": true
+    ]
   },
   {
     "slug": "blockwars",
@@ -57,8 +53,7 @@
       ["T", "Wejdź do domku"],
       ["Prawy przycisk myszy", "Zadaj cios"],
       ["Lewy przycisk myszy", "Otwórz skrzynię"]
-    ],
-    "files": ["index.html", "src", "vendor"]
+    ]
   },
   {
     "slug": "ballroller",
@@ -69,8 +64,7 @@
       ["Spacja", "Skacz"],
       ["Skok na duszka", "Złap duszka i odbij się"],
       ["Żółta klapka", "Wjedź na nią, żeby wyłączyć wysokie lasery"]
-    ],
-    "vite": true
+    ]
   },
   {
     "slug": "jumping-johny",
@@ -83,7 +77,6 @@
       ["Prawy przycisk myszy", "Przytrzymaj i ruszaj myszką, żeby się rozejrzeć"],
       ["I", "Wymień 5 punktów skarbu na 10 serc"],
       ["B", "Zacznij nową grę"]
-    ],
-    "vite": true
+    ]
   }
 ]

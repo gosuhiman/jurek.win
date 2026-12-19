@@ -10,13 +10,13 @@ Keep the server on localhost. Never deploy, publish, push remotely, or open a pu
 
 ## Structure and commands
 
-Use `index.html` for the interface and styles and `src/main.js` for the Three.js scene and game logic. Generate crystals with geometry. Put future original assets in `public/`.
+Use `index.html` for the interface and styles and `src/main.ts` to connect the scene, simulation and input modules. Generate crystals with geometry. Put future original assets in `public/`.
 
 Run `npm install` for dependencies, `npm run dev` for local play, and `npm run build` to check the build in `dist/`. Keep generated files out of Git.
 
 ## Style and tests
 
-Use JavaScript modules, two spaces, camelCase functions and PascalCase classes. No formatter or automated test suite is configured yet. Test with mouse and touch. Start a round, mine a block, shoot at a zombie and open the shop. Resize the browser and check for console errors.
+Use strict TypeScript modules, two spaces, camelCase functions and PascalCase classes. Run npm test and npm run build for rules, lint, types and packaging. Test with mouse and touch. Start a round, mine a block, shoot at a zombie and open the shop. Resize the browser and check for console errors.
 
 ## Commits and review
 

@@ -45,9 +45,6 @@
       border-radius: 8px; background: #fff; color: #222;
     }
   </style>
-  <script type="importmap">
-    { "imports": { "three": "./vendor/three.module.js" } }
-  </script>
 </head>
 <body>
   <div id="info">
@@ -67,12 +64,12 @@
     <div>
       <h1>Jesteś w domku</h1>
       <p>Dokąd chcesz się teleportować?</p>
-      <!-- Liste swiatow wpisuje tu src/menu.js -->
+      <!-- Liste swiatow wpisuje tu src/menu.ts -->
       <div id="destinations"></div>
       <p class="small"><b class="key">T</b> wyjdź z domku</p>
     </div>
   </div>
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/main.ts"></script>
   <!-- Licznik odwiedzin (Cloudflare Web Analytics): bez ciasteczek, liczy tylko wejscia na strone.
        Wlacza sie tylko na prawdziwej stronie jurek.win, nie przy podgladzie na tym komputerze. -->
   <script>

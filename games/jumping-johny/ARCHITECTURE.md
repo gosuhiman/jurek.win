@@ -28,6 +28,6 @@ Gra działa w przeglądarce bez serwera aplikacji. Kod gry, generator, testy i k
 ## Granice i dalszy rozwój
 
 - BroadcastChannel działa w obrębie tego samego profilu i źródła strony. Dane podlegają walidacji, ale kanał nie uwierzytelnia uczestników. Inny skrypt z tego samego źródła może wysyłać prawidłowe komunikaty. Nie przekazuj nim sekretów. G nadal wymaga włączenia po obu stronach.
-- `main.ts` koordynuje wejście, HUD, stan gracza, duchy i przejścia. Przy rozbudowie wydzielaj kolejne reguły poziomów do modułów z jawnym stanem, jak w `purple.ts`. Sam wpis w rejestrze nie tworzy nowej geometrii.
+- `main.ts` uruchamia pętlę gry. Sterowanie jest w `controls.ts`, stan rundy w `round.ts`, a przejścia w `screens.ts`. Przy rozbudowie wydzielaj kolejne reguły poziomów do modułów z jawnym stanem, jak w `purple.ts`. Sam wpis w rejestrze nie tworzy nowej geometrii.
 - Pierwsze cztery trasy i trzy biblioteki GLB nadal powstają przy starcie. Kolejne odwiedzone strony pozostają w pamięci. Przy większej liczbie biomów zmierz pamięć GPU i koszt pierwszej klatki. Przy usuwaniu scen zwalniaj wyłącznie ich własne zasoby, bo klony współdzielą materiały i geometrię.
 - Katalog buduje wszystkie opublikowane gry z jednego commitu.

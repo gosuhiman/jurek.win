@@ -4,19 +4,11 @@ Gra 3D w przeglądarce o ludziku z klocków, który walczy z potworami w pięciu
 
 **Zagraj w przeglądarce: https://jurek.win/blockwars/**
 
-*A small browser 3D game (three.js, no build step) about a blocky hero fighting monsters across five worlds. The in-game text is in Polish.*
+*A small browser 3D game (Three.js, TypeScript, Vite) about a blocky hero fighting monsters across five worlds. The in-game text is in Polish.*
 
 ## Jak uruchomić lokalnie
 
-Gra to zwykłe pliki statyczne. Nie trzeba niczego instalować poza Node.js.
-
-```
-node server.js
-```
-
-Potem otwórz `http://localhost:8080`. Serwer działa tylko na tym komputerze (127.0.0.1).
-
-Zamiast `server.js` można użyć dowolnego serwera plików statycznych. Otwarcie `index.html` prosto z dysku nie zadziała, bo przeglądarka nie wczyta wtedy modułów.
+W folderze gry wykonaj npm ci, a potem npm run dev. Otwórz adres podany przez Vite. Przed publikacją uruchom npm test i npm run build.
 
 ## Sterowanie
 
@@ -82,11 +74,9 @@ Lepszy miecz nie zamienia się na gorszy, a moc ciosu w podskoku z miecza dżung
 ## Technikalia
 
 - `index.html`: strona i napisy na ekranie.
-- `src/`: cała gra, podzielona na pliki. `src/main.js` to start i główna pętla, `src/worlds/` to światy, a `src/monsters/` to potwory.
-- `server.js`: mały serwer do podglądu, bez zależności.
+- `src/`: cała gra, podzielona na pliki. `src/main.ts` to start i główna pętla, `src/worlds/` to światy, a `src/monsters/` to potwory.
 - `tests/smoke.mjs`: test zasad gry bez przeglądarki, uruchamiany przez `node tests/smoke.mjs`.
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): jak katalog jurek.win publikuje grę.
 - `CLAUDE.md`: zasady pracy nad grą z Claude Code.
-- `vendor/three.module.js`: [three.js](https://threejs.org/) w wersji 0.170.0 (licencja MIT).
 
 Gra działa tylko w przeglądarce. Nie ma kont ani zapisów, a sama gra nie łączy się z siecią. Strona ma tylko licznik odwiedzin Cloudflare Web Analytics, który nie używa ciasteczek. Wszystkie modele są zbudowane z klocków w kodzie, a dźwięki powstają w Web Audio.

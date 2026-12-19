@@ -13,7 +13,7 @@ Jumping Johny is the young designer’s third game, after Ballroller and Blockwa
 
 Build **Jumping Johny** as an original, client-only Three.js 3D browser platformer inspired by Sackboy and Astro Bot. Keep it child-friendly and welcome wild ideas. Preserve the designer’s intent through playful presentation. Use only Polish for menus, dialogue, narration, instructions, and all other player-facing content.
 
-Follow `../ballroller/` as a starting point. Use Vite, JavaScript modules in `src/`, two-space indentation, and descriptive camelCase names. Keep assets local and paths relative. Avoid backends, accounts, personal data collection, and external API calls.
+Follow `../ballroller/` as a starting point. Use Vite, strict TypeScript modules in `src/`, two-space indentation, and descriptive camelCase names. Keep assets local and paths relative. Avoid backends, accounts, personal data collection, and external API calls.
 
 ## Development and Playtesting
 
@@ -21,7 +21,7 @@ Follow the installation rules in `../../AGENTS.md`. Project-local npm packages a
 
 - `npm ci` installs locked dependencies.
 - `npm run dev` starts the local preview. Reuse an existing server.
-- `npm run build -- --base=./` checks the production build for subdirectory hosting.
+- Run npm test and npm run build to check gameplay, lint, types and the subdirectory build.
 
 After gameplay changes, build and try the affected mechanic in a browser. Check the camera, jumps, platform edges, and respawning as relevant. Say which checks ran and what remains unverified.
 

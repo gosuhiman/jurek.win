@@ -10,7 +10,7 @@ cd games/kosmiczny-kot
 codex
 ```
 
-Wybierz nazwę z małych liter bez polskich znaków, cyfr i myślników. Zacznij od litery. Polecenie tworzy grę w łapanie gwiazdki, instrukcje dla Codex i instaluje Vite oraz Three.js. W folderze gry uruchom `npm run dev`. Po pobraniu istniejącej gry z Git najpierw wykonaj `npm ci`. Dla Blockwars użyj `node server.js`.
+Wybierz nazwę z małych liter bez polskich znaków, cyfr i myślników. Zacznij od litery. Polecenie tworzy grę w łapanie gwiazdki, instrukcje dla Codex i instaluje Vite, Three.js, TypeScript i Oxlint. W folderze gry uruchom `npm run dev`. Po pobraniu istniejącej gry z Git najpierw wykonaj `npm ci`.
 
 Nowa gra pozostaje poza katalogiem. Repozytorium jest publiczne, więc po wysłaniu zmian do GitHub kod będzie widoczny dla wszystkich.
 
@@ -18,16 +18,18 @@ Nowa gra pozostaje poza katalogiem. Repozytorium jest publiczne, więc po wysła
 
 ```sh
 npm run setup
+npm run lint
+npm run typecheck
 npm test
 npm run build
 npm run preview
 ```
 
-Otwórz http://127.0.0.1:4173/ i zatrzymaj serwer przez Ctrl+C. Po zmianach ponów budowanie i odśwież stronę. Polecenie setup instaluje zależności gier Vite z listy `games.json`.
+Otwórz http://127.0.0.1:4173/ i zatrzymaj serwer przez Ctrl+C. Po zmianach ponów budowanie i odśwież stronę. Polecenie setup instaluje narzędzia katalogu i zależności wszystkich gier z listy `games.json`.
 
 ## Publikacja
 
-Po zgodzie rodzica dodaj wpis w `games.json` na wzór Ballroller oraz okładkę `site/art/<slug>.webp` w proporcji 2:1. Nazwa folderu gry to jej slug. Dla gier Vite ustaw `"vite": true`, dla statycznych podaj listę `files` jak w Blockwars. Używaj względnych ścieżek. Sprawdź przycisk powrotu do katalogu.
+Po zgodzie rodzica dodaj wpis w `games.json` na wzór Ballroller oraz okładkę `site/art/<slug>.webp` w proporcji 2:1. Nazwa folderu gry to jej slug. Każda gra ma własny projekt Vite i kod TypeScript w `src/`. Polecenie `npm run build` sprawdza reguły Oxlint oraz typy i buduje wersję produkcyjną. Używaj względnych ścieżek. Sprawdź przycisk powrotu do katalogu.
 
 [GitHub Actions](https://github.com/gosuhiman/jurek.win/actions/workflows/pages.yml) sprawdza pull requesty. Po wysłaniu zmian na main lub ręcznym uruchomieniu na main publikuje zawartość `_site/` pod https://jurek.win/. Gra trafia pod adres `/<slug>/`. Ustawienia domeny opisuje [dokumentacja](games/blockwars/docs/DEPLOYMENT.md).
 

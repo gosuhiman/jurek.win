@@ -46,28 +46,36 @@ This repository contains the catalogue in `site/` and independent browser games 
    title with its original spelling in the game.
 2. From the repository root run `npm run new-game -- kosmiczny-kot`, replacing
    the example with the chosen name. The command creates the folder, installs
-   Vite and Three.js and writes a lockfile. Never overwrite an existing game.
+   Vite, Three.js, TypeScript and Oxlint and writes a lockfile. Never overwrite an existing game.
 3. Continue in `games/kosmiczny-kot/` and read its generated `AGENTS.md`.
    Replace the star demo with the first playable part of the idea. If the
    parent wants a fresh Codex session, open that folder and run `codex` there.
 4. Run and check the game locally. Leave `games.json`, cover art, workflows
    and Git remotes alone when creating a game.
 
+## Visual defaults for every new game
+
+Apply these from the first playable version onward without asking the designer
+to choose technical details. Use Three.js, detailed low-poly 3D models, properly
+mapped textures, shader effects and smooth fades between screens. Follow the
+visual checklist in `scripts/starter/AGENTS.md`, copied into each new game.
+If the designer explicitly asks for a different look or technique, change only
+the defaults that conflict with that request. Safety and publishing rules still apply.
+
 ## Build and playtest
 
 - Every game must run entirely in the browser as static files under
-  `https://jurek.win/<slug>/`. Use Three.js, Vite and ES modules for new games.
-  Preserve existing static games and their local libraries. Keep assets local
+  `https://jurek.win/<slug>/`. Use Vite and strict TypeScript ES modules for every game.
+  Follow the architecture and lint guidelines in the starter. Keep assets local
   and URLs relative. No backend, accounts, external APIs, CDNs, tracking or
   personal data collection. Preserve Blockwars' existing production-only
   Cloudflare counter as the sole exception.
 - In a Vite game, run `npm ci` if locked dependencies are missing, then
-  `npm run dev`. Reuse a running preview. For Blockwars use `node server.js`
-  and `node tests/smoke.mjs` from its folder.
-- Run `npm run build -- --base=./` for Vite games and any relevant game tests.
+  `npm run dev`. Reuse a running preview. Run `npm run lint`, `npm run typecheck` and `npm test` from the game folder.
+- Run `npm run build` for the production bundle.
   Try the changed mechanic in a browser, check the console and give the local
   URL. Say plainly if a check could not run. Keep generated output out of Git.
 - For parent-approved catalogue work, follow `README.md`. From the root run
-  `npm run setup`, `npm test`, `npm run build` and `npm run preview`. Check the
+  `npm run setup`, `npm run lint`, `npm test`, `npm run build` and `npm run preview`. Check the
   game's subpath, assets, controls and return link. The catalogue build only
   includes entries in `games.json`, so test unlisted games separately.

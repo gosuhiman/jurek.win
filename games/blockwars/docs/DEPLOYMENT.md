@@ -2,7 +2,7 @@
 
 Blockwars is published at **https://jurek.win/blockwars/**.
 
-The [catalog workflow](https://github.com/gosuhiman/jurek.win/actions/workflows/pages.yml) reads main, runs `node tests/smoke.mjs`, and includes `index.html`, `src/` and `vendor/` in the site. Add any new top-level game assets to the Blockwars entry in the catalog's `games.json`.
+The [catalog workflow](https://github.com/gosuhiman/jurek.win/actions/workflows/pages.yml) runs the smoke tests, Oxlint and TypeScript checks, then publishes the Vite build at /blockwars/. Place static assets in public/ or import them from the source.
 
 Check the catalog deployment with `gh run list --repo gosuhiman/jurek.win --workflow pages.yml`. To retry with the latest game revisions, run `gh workflow run pages.yml --repo gosuhiman/jurek.win`.
 
@@ -30,7 +30,7 @@ The domain is registered at Cloudflare. These records must exist:
 
 ```
 gh api repos/gosuhiman/jurek.win/pages --jq '{cname, https_enforced, protected_domain_state, cert: .https_certificate.state}'
-curl -s https://jurek.win/blockwars/src/main.js | cmp - src/main.js
+curl -fsS https://jurek.win/blockwars/ | grep assets/
 ```
 
-The first command should report `jurek.win`, `true`, `verified` and `approved`. The second prints nothing when the published entry file matches the local one. Repeat it for another file under `src/` if you want to check a specific change.
+The first command should report `jurek.win`, `true`, `verified` and `approved`. The second shows the deployed asset paths.

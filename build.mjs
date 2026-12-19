@@ -1,30 +1,32 @@
-import { cpSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
+import { cpSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
+import { execSync } from 'node:child_process'
 import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
-const read = path => readFileSync(path, 'utf8')
+const read = (path) => readFileSync(path, 'utf8')
 const games = JSON.parse(read('games.json'))
 const sources = resolve('games')
 rmSync('_site', { recursive: true, force: true })
 cpSync('site', '_site', { recursive: true })
 const cards = []
-for (const {slug, name, description, controls, files, vite} of games) {
+for (const { slug, name, description, controls } of games) {
   if (!/^[a-z0-9-]+$/.test(slug)) throw Error(slug)
   const cwd = join(sources, slug)
   readFileSync(join('site', 'art', slug + '.webp'))
   const out = resolve('_site', slug)
-  mkdirSync(out)
-  if (vite) {
-    execFileSync(process.execPath, ['node_modules/vite/bin/vite.js', 'build', '--base=./', '--outDir', out], { cwd, stdio: 'inherit' })
-  } else {
-    for (const file of files) cpSync(join(cwd, file), join(out, file), { recursive: true })
-  }
+  execSync('npm run build', { cwd, stdio: 'inherit' })
+  cpSync(join(cwd, 'dist'), out, { recursive: true })
   const page = join(out, 'index.html')
-  writeFileSync(page, read(page).replace('</body>', `
+  writeFileSync(
+    page,
+    read(page).replace(
+      '</body>',
+      `
     <a href="../" style="position:fixed;bottom:12px;right:12px;z-index:9999;background:#123471df;color:white;border:2px solid white;padding:8px 14px;border-radius:20px;text-decoration:none;font:bold 15px system-ui">← Wróć do gier</a>
-  </body>`))
+  </body>`,
+    ),
+  )
   cards.push(`
     <article>
       <img src="art/${slug}.webp" width="1774" height="887" alt="">
