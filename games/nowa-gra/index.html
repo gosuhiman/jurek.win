@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ziemniakowo</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas></canvas>
+    <aside id="forecast" hidden></aside>
+    <header>
+      <button id="home" hidden>Wróć na farmę</button> <span id="money"></span><span id="bag"></span
+      ><button id="restart" aria-label="Od nowa">↻</button>
+    </header>
+    <button id="market">Targ</button><button id="shop">Sklep</button>
+    <footer>
+      <div>
+        <small>WASD · chodź &nbsp; E · działaj</small> <output></output>
+        <small id="waterKey" hidden>Spacja · ustaw maszynę</small>
+      </div>
+      <nav aria-label="Ekwipunek">
+        <button id="hoe">Motyka</button><button class="seed"></button><button class="seed"></button
+        ><button class="seed"></button><button id="water" hidden>💧 Woda</button
+        ><button id="bagButton">Koszyk</button>
+      </nav>
+    </footer>
+    <dialog></dialog>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
