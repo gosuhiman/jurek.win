@@ -296,3 +296,24 @@ dialog strong {
   font-weight: 600;
   margin-top: 3px;
 }
+
+/* The catalogue adds a fixed return link in the bottom right corner. */
+body:has(> a[href='../']) nav {
+  max-width: calc(100vw - 165px);
+  margin-right: 155px;
+}
+@media (min-width: 1040px) {
+  body:has(> a[href='../']) nav {
+    max-width: calc(100vw - 310px);
+    margin-right: 0;
+  }
+}
+@media (max-width: 640px) and (min-height: 501px) {
+  body:has(> a[href='../']) footer {
+    bottom: 62px;
+  }
+  body:has(> a[href='../']) nav {
+    max-width: 98vw;
+    margin-right: 0;
+  }
+}

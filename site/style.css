@@ -15,9 +15,11 @@ h1 span+span{color:#ffeb36;text-shadow:0 .055em #ffa612}
 h1:before,h1:after{content:"";position:absolute;background:url(star.svg) center/contain no-repeat;width:.52em;height:.52em;left:-.74em;top:.28em;transform:rotate(-15deg)}
 h1:after{left:auto;right:-.7em;transform:rotate(21deg);top:.16em}
 header p{font:700 clamp(20px,2.1vw,30px) fredoka,sans-serif;color:white;text-shadow:0 3px #062865,0 1px 5px #291854;margin:24px 0 clamp(26px,4.6vh,52px)}
-section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:min(86%,1350px)}
+section{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;width:min(86%,1350px)}
 @media(min-width:741px){
-  article:last-child:nth-child(3n+1){grid-column:2}
+  article{grid-column:span 2}
+  article:last-child:nth-child(3n+1){grid-column:3 / span 2}
+  article:nth-last-child(2):nth-child(3n+1){grid-column:2 / span 2}
 }
 article{display:flex;flex-direction:column;background:white;border-radius:32px;box-shadow:0 8px #abdeff,0 15px 25px #1201348a;padding:9px 9px 24px;transition:transform .25s}
 article img{display:block;width:100%;height:auto;border-radius:24px}

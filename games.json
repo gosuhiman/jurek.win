@@ -1,5 +1,18 @@
 [
   {
+    "slug": "ziemniakowo",
+    "name": "Ziemniakowo",
+    "description": "Wyhoduj złote ziemniaki i rozbuduj farmę ze stworkami!",
+    "controls": [
+      ["WASD lub strzałki", "Chodź po farmie"],
+      ["Targ", "Kup pierwszego ziemniaka za 1 $ lub sprzedaj zbiory"],
+      ["Kliknij ziemię lub naciśnij E", "Zaoraj pole, a potem posadź ziemniaka"],
+      ["Kliknij dojrzałe ziemniaki", "Zbierz trzy ziemniaki z jednej rośliny"],
+      ["Sklep", "Kup motyki, działki, maszyny i pomocników"],
+      ["Spacja lub kropla wody", "Wybierz maszynę, a potem kliknij miejsce na polu"]
+    ]
+  },
+  {
     "slug": "santa-and-grinch",
     "name": "Santa and Grinch",
     "description": "Rozwoź prezenty i przeskakuj nad laserami!",
