@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='cyan' d='M16 0L29 16L16 32L3 16Z'/%3E%3C/svg%3E"
+    />
+    <title>Kryształowe osady</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header><strong></strong><span id="rival"></span><button id="restart">Od nowa</button></header>
+      <div id="stats"></div>
+      <canvas></canvas>
+      <footer>
+        <output></output>
+        <nav></nav>
+        <form>
+          <input aria-label="Rozkaz" placeholder="Napisz rozkaz…" autocomplete="off" /><button>
+            Wyślij ↵
+          </button>
+        </form>
+      </footer>
+    </main>
+    <dialog aria-labelledby="heading">
+      <small>◆ KRYSZTAŁOWE OSADY ◆</small>
+      <h1 id="heading">Wybierz świat</h1>
+      <fieldset aria-label="Świat">
+        <label
+          ><input type="radio" name="world" value="forest" checked /><span>🌲 Las i wieśniacy</span></label
+        >
+        <label><input type="radio" name="world" value="future" /><span>🤖 Nowoczesny</span></label>
+      </fieldset>
+      <p>Wybierz rywala</p>
+      <section>
+        <button data-level="Łatwy"><b>◆</b>Łatwy<span>Rozwija się powoli</span></button>
+        <button data-level="Średni"><b>◆ ◆</b>Średni<span>Zwykłe tempo</span></button>
+        <button data-level="Trudny"><b>◆ ◆ ◆</b>Trudny<span>Rozwija się szybko</span></button>
+      </section>
+    </dialog>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

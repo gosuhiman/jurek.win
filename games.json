@@ -1,5 +1,18 @@
 [
   {
+    "slug": "krysztaly",
+    "name": "Kryształowe osady",
+    "description": "Dowódź wieśniakami lub robotami i obroń kryształy swojej osady!",
+    "controls": [
+      ["Kliknij przycisk lub wpisz rozkaz", "Zbierz drewno lub beton i zbuduj dom"],
+      ["Kliknij rzekę", "Zbuduj łódkę lub łów ryby"],
+      ["Prawy przycisk myszy", "Wskaż miejsce na dom"],
+      ["P", "Zbuduj kopalnię lub wydobywaj minerały"],
+      ["J", "Zaatakuj rywala lub broń osady"],
+      ["R", "Zawróć wojowników do domu"]
+    ]
+  },
+  {
     "slug": "ziemniakowo",
     "name": "Ziemniakowo",
     "description": "Wyhoduj złote ziemniaki i rozbuduj farmę ze stworkami!",
